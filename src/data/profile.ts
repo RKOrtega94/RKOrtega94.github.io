@@ -98,12 +98,6 @@ export const projects = [
     url: 'https://github.com/RKOrtega94/py-sdd-starter-kit',
   },
   {
-    name: 'ecommerce',
-    description: 'Plataforma e-commerce de microservicios: config server, discovery, gateway, auth y servicios de dominio.',
-    tags: ['Java', 'Spring Cloud', 'HCL'],
-    url: 'https://github.com/RKOrtega94/ecommerce',
-  },
-  {
     name: 'authorization-service',
     description: 'Servicio de autorización con Spring Authorization Server.',
     tags: ['Kotlin', 'Spring Security', 'OAuth2'],
