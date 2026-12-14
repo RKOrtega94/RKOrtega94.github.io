@@ -6,7 +6,7 @@ export const profile = {
   handle: 'RKOrtega',
   role: 'Arquitecto de software · Full Stack',
   summary:
-    'Construyo software que factura, firma y responde: facturación electrónica para el SRI, firma digital, SaaS y agentes de IA que citan sus fuentes. De la arquitectura al despliegue, en web y móvil.',
+    'Convierto ideas y procesos en software que funciona de punta a punta: arquitectura, backend, web, móvil e inteligencia artificial integrada donde suma. De la primera línea al despliegue.',
   links: {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
