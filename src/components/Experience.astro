@@ -1,0 +1,27 @@
+---
+import { experience } from '../data/profile';
+---
+
+{experience.length > 0 && (
+  <section id="experiencia" class="section" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 id="exp-title" class="section-title">Experiencia</h2>
+      <ol>
+        {experience.map((job) => (
+          <li>
+            <p class="mono period">{job.period}</p>
+            <h3>{job.title} · {job.company}</h3>
+            <p>{job.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid var(--line); display: grid; gap: 2rem; }
+  .period { color: var(--accent); font-size: .85rem; margin: 0; }
+  h3 { margin: .25rem 0 .5rem; font-size: 1.1rem; }
+  p { color: var(--muted); margin: 0; }
+</style>

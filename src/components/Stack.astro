@@ -1,0 +1,29 @@
+---
+import { stack } from '../data/profile';
+---
+
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="wrap">
+    <h2 id="stack-title" class="section-title">Stack</h2>
+    <dl>
+      {Object.entries(stack).map(([group, items]) => (
+        <div class="row">
+          <dt class="mono">{group}</dt>
+          <dd>
+            <ul>{items.map((t) => <li>{t}</li>)}</ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  dl { margin: 0; display: grid; gap: 1.25rem; }
+  .row { display: grid; gap: .5rem; grid-template-columns: minmax(10rem, 14rem) 1fr; align-items: start; }
+  @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } }
+  dt { color: var(--accent); font-size: .95rem; }
+  dd { margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+  li { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; }
+</style>

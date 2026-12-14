@@ -1,16 +1,24 @@
 ---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Solutions from '../components/Solutions.astro';
+import Stack from '../components/Stack.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title={`${profile.name} · ${profile.role}`} description={profile.summary}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Solutions />
+    <Stack />
+    <Projects />
+    <Experience />
+    <Contact />
+  </main>
+  <footer class="wrap mono site-footer">© {new Date().getFullYear()} {profile.name}</footer>
+</Base>

@@ -1,0 +1,120 @@
+// Single source of portfolio content. Sources: GitHub profile README and public repos of RKOrtega94.
+// shortcut: experience/education are empty until the LinkedIn data is provided (LinkedIn blocks automated reads).
+
+export const profile = {
+  name: 'Robinson Ortega',
+  handle: 'RKOrtega',
+  role: 'Arquitecto de software · Full Stack',
+  summary:
+    'Diseño y construyo productos completos: facturación electrónica, firma digital, SaaS e IA aplicada. Del backend y la arquitectura a la web, el móvil y el despliegue.',
+  links: {
+    github: 'https://github.com/RKOrtega94',
+    linkedin: 'https://www.linkedin.com/in/rkortega/',
+    email: 'rkortega94@gmail.com',
+  },
+};
+
+// Solutions derived from the andeswareec repositories (private): capabilities only, no code or links.
+export const solutions = [
+  {
+    id: 'facturacion',
+    title: 'Facturación electrónica SRI',
+    problem: 'Emitir comprobantes electrónicos válidos ante el SRI y controlar ventas, inventario y cobros en un solo sistema.',
+    built: [
+      'Monolito modular Spring Boot: facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
+      'Motor tributario, licenciamiento por plan y multiempresa con un esquema PostgreSQL por módulo.',
+      'Back-office Angular y app móvil Flutter con clientes, productos y documentos.',
+    ],
+    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Flutter', 'Keycloak'],
+  },
+  {
+    id: 'firma',
+    title: 'Firma electrónica de documentos',
+    problem: 'Firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
+    built: [
+      'Librería Kotlin Multiplatform propia: PKCS#12, X.509, CMS/PKCS#7 y sellado de tiempo RFC 3161, sin dependencias externas.',
+      'Firmaware: app Android, iOS y escritorio con biblioteca cifrada, escaneo, tokens PKCS#11 y firma manuscrita.',
+      'Validación de firmas en web y móvil.',
+    ],
+    stack: ['Kotlin Multiplatform', 'Compose', 'Flutter', 'PKI'],
+  },
+  {
+    id: 'saas',
+    title: 'SaaS para negocios de servicios',
+    problem: 'Salones, barberías y spas que llevan agenda, clientes y caja en cuadernos o chats.',
+    built: [
+      'Salonware: agenda por profesional y sucursal, historial de clientes y caja con apertura, cobro y cierre.',
+      'Roles (titular, administrador, recepción, profesional), invitación por enlace y planes Básico, Profesional y Cadena.',
+    ],
+    stack: ['Rust', 'React', 'Inertia', 'Keycloak'],
+  },
+  {
+    id: 'ia',
+    title: 'IA aplicada con respuestas verificables',
+    problem: 'Usar IA en dominios donde una respuesta inventada cuesta dinero, como la contabilidad y los tributos.',
+    built: [
+      'Agente contable para Ecuador: RAG sobre una base de conocimiento verificada, con fuentes y "NO VERIFICADO" cuando no hay respaldo.',
+      'Cálculos de facturas, retenciones y renta hechos por código, no por el modelo; funciona con modelos locales o en la nube.',
+    ],
+    stack: ['Python', 'FastAPI', 'pgvector', 'Claude', 'Ollama'],
+  },
+  {
+    id: 'arquitectura',
+    title: 'Arquitectura, modernización y DevOps',
+    problem: 'Sistemas que crecieron sin orden: microservicios difíciles de operar o monolitos imposibles de cambiar.',
+    built: [
+      'Consolidación de servicios Spring Boot en un monolito modular de 21 módulos, cada uno separable de nuevo como servicio.',
+      'Contratos gRPC y librerías compartidas publicadas, gateway y seguridad centralizada.',
+      'Despliegue blue/green con rollback, workflows CI/CD reutilizables y pruebas e2e.',
+    ],
+    stack: ['Spring Cloud', 'gRPC', 'Docker', 'GitHub Actions', 'nginx'],
+  },
+];
+
+export const stack: Record<string, string[]> = {
+  Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'FastAPI', 'Keycloak', 'Node.js', 'PHP', 'gRPC', 'Apache Kafka', 'Gradle'],
+  'Frontend y móvil': ['TypeScript', 'JavaScript', 'Angular', 'React', 'Astro', 'Flutter', 'Dart', 'Kotlin Multiplatform'],
+  'Bases de datos': ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'Redis'],
+  'Cloud y DevOps': ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'TeamCity'],
+};
+
+export const projects = [
+  {
+    name: 'spring-sdd-kit',
+    description: 'Kit multiagente de Spec-Driven Development para Claude Code, Java/Spring Boot primero.',
+    tags: ['Go', 'Claude Code', 'SDD'],
+    url: 'https://github.com/RKOrtega94/spring-sdd-kit',
+  },
+  {
+    name: 'rust-sdd-kit',
+    description: 'Kit multiagente de Spec-Driven Development para Claude Code, Rust primero.',
+    tags: ['Rust', 'Claude Code', 'SDD'],
+    url: 'https://github.com/RKOrtega94/rust-sdd-kit',
+  },
+  {
+    name: 'py-sdd-starter-kit',
+    description: 'Starter kit de Python con arquitectura hexagonal y SDD para desarrollo asistido por IA.',
+    tags: ['Python', 'Hexagonal', 'SDD'],
+    url: 'https://github.com/RKOrtega94/py-sdd-starter-kit',
+  },
+  {
+    name: 'ecommerce',
+    description: 'Plataforma e-commerce de microservicios: config server, discovery, gateway, auth y servicios de dominio.',
+    tags: ['Java', 'Spring Cloud', 'HCL'],
+    url: 'https://github.com/RKOrtega94/ecommerce',
+  },
+  {
+    name: 'authorization-service',
+    description: 'Servicio de autorización con Spring Authorization Server.',
+    tags: ['Kotlin', 'Spring Security', 'OAuth2'],
+    url: 'https://github.com/RKOrtega94/authorization-service',
+  },
+];
+
+export interface Job {
+  company: string;
+  title: string;
+  period: string;
+  description: string;
+}
+export const experience: Job[] = [];

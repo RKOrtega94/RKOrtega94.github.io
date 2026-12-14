@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="contacto" class="section" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title" class="section-title">Contacto</h2>
+    <p class="lead">¿Un proyecto, una colaboración o una oportunidad? Escríbeme.</p>
+    <a class="mail mono" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+    <ul>
+      <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={profile.links.github} rel="me">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lead { color: var(--muted); font-size: 1.15rem; margin: 0 0 1rem; }
+  .mail { font-size: clamp(1.1rem, 3.5vw, 1.75rem); word-break: break-all; }
+  ul { display: flex; gap: 1.5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+</style>

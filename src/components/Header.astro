@@ -1,0 +1,28 @@
+---
+import { profile } from '../data/profile';
+
+const nav = [
+  { href: '#soluciones', label: 'Soluciones' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#proyectos', label: 'Open source' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header class="wrap">
+  <a class="brand mono" href="/">{profile.handle}<span>.dev</span></a>
+  <nav aria-label="Principal">
+    <ul>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+  .brand { color: var(--text); text-decoration: none; font-weight: 500; }
+  .brand span { color: var(--primary); }
+  ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  ul a { color: var(--muted); text-decoration: none; }
+  ul a:hover { color: var(--text); }
+</style>
