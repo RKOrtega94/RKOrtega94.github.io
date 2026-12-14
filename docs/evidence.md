@@ -9,8 +9,9 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Motor tributario, licencias, multiempresa | `monolith/modules/{taxengine,licensing,organization}` | verificado (existencia de módulos) |
 | Facturación SRI | `monolith/docs/DEPLOYMENT.md:226` | firma contra ambiente de **pruebas** del SRI hasta certificar: no afirmar producción |
 | App Flutter billing | `billing/lib/features/` (customers, products, documents...) | verificado |
+| Factuware: KMP, firma XAdES-BES, envío al SRI, sin servidor, Android/escritorio, iOS en preparación | `kmp_omnicore/RESUMEN-APP.md`, `kmp_omnicore/settings.gradle.kts` (`rootProject.name = "Factuware"`) | verificado (descripción del propio repo) |
 | kmp-signer: PKCS#12, X.509, CMS, RFC 3161, sin dependencias | `kmp-signer/README.md` | verificado |
-| Firmaware Android/iOS/escritorio | `firmaware-kt/README.md` | targets declarados; iOS requiere macOS (no compilado aquí) |
+| Firmaware Android/escritorio, iOS en preparación | `firmaware-kt/README.md` | iOS requiere macOS (no compilado aquí) |
 | Validación de firmas web y móvil | `omniweb/src/app/features/signer/presentation/pages/public-validate`, `signer/lib/features/signature_verification` | verificado |
 | Salonware: agenda, clientes, caja, roles, planes | `salonware/README.md`, recorrido real (`salonware-manual/`) | verificado |
 | Agente contable: RAG, fuentes, NO VERIFICADO | `andesware-contable-agentic/README.md` | verificado |
@@ -21,7 +22,7 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Proyectos open source | API pública de GitHub, RKOrtega94 | verificado |
 | Servicio: migración de servicios | `monolith/README.md` (servicios Spring Boot consolidados, separables), `invoicing-local-stack/README.md` (repos extraídos del monorepo `invoicing-ms`) | verificado |
 | Servicio: desarrollo web | `omniweb` (Angular), `salonware` (React/Inertia), este repo (Astro), e2e en `deploy/e2e` | verificado |
-| Servicio: desarrollo móvil | `signer`, `billing` (Flutter); `firmaware-kt` (KMP/Compose: `androidApp`, 31 archivos `androidMain`, `iosApp/iOSApp.swift`); `kmp-signer` (artefactos Android e iOS arm64) | verificado; Swift solo como punto de entrada iOS |
+| Servicio: desarrollo móvil | `signer`, `billing` (Flutter); `kmp_omnicore` = Factuware (KMP/Compose); `firmaware-kt` (KMP/Compose: `androidApp`, 31 archivos `androidMain`, `iosApp/iOSApp.swift`); `kmp-signer` (artefactos Android e iOS arm64) | verificado; Swift solo como punto de entrada iOS |
 | Servicio: arquitectura | `omniweb/CLAUDE.md` (Clean/DDD), `monolith`, `lib-commons-grpc`, `deploy/README.md` | verificado |
 | Servicio: análisis de sistemas | `docs/features/` + `docs/SDD.md` en monolith, omniweb, andesware-contable-agentic | verificado |
 | Servicio: agentes de IA | `andesware-contable-agentic`, `spring-sdd-kit` | verificado |

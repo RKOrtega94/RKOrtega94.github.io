@@ -18,7 +18,7 @@ export const profile = {
 export const services = [
   { title: 'Migración de servicios', text: 'De microservicios a monolito modular o al revés, por módulo y sin reescribir el negocio.' },
   { title: 'Desarrollo web', text: 'Aplicaciones y sitios con Angular, React y Astro, accesibles y probadas de punta a punta.' },
-  { title: 'Desarrollo móvil', text: 'Multiplataforma con Flutter y Kotlin Multiplatform (Compose), con código nativo de Android en Kotlin e iOS vía Kotlin/Native y Swift.' },
+  { title: 'Desarrollo móvil', text: 'Apps nativas con Kotlin Multiplatform y Compose, como Factuware y Firmaware, para Android y escritorio (iOS en preparación). También multiplataforma con Flutter.' },
   { title: 'Arquitectura de software', text: 'Monolitos modulares, Clean/DDD, contratos gRPC, seguridad centralizada y despliegue blue/green.' },
   { title: 'Análisis de sistemas', text: 'Requisitos, especificación y plan antes del código (Spec-Driven Development), con trazabilidad hasta las pruebas.' },
   { title: 'Implementación de agentes de IA', text: 'Agentes con RAG y respuestas verificables, y flujos multiagente para equipos de desarrollo.' },
@@ -33,9 +33,9 @@ export const solutions = [
     built: [
       'Monolito modular Spring Boot: facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
       'Motor tributario, licenciamiento por plan y multiempresa con un esquema PostgreSQL por módulo.',
-      'Back-office Angular y app móvil Flutter con clientes, productos y documentos.',
+      'Back-office Angular y Factuware: app Kotlin Multiplatform que firma (XAdES-BES) y envía los comprobantes al SRI desde el propio dispositivo, sin servidor.',
     ],
-    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Flutter', 'Keycloak'],
+    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Kotlin Multiplatform', 'Keycloak'],
   },
   {
     id: 'firma',
@@ -43,7 +43,7 @@ export const solutions = [
     problem: 'Firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
     built: [
       'Librería Kotlin Multiplatform propia: PKCS#12, X.509, CMS/PKCS#7 y sellado de tiempo RFC 3161, sin dependencias externas.',
-      'Firmaware: app Android, iOS y escritorio con biblioteca cifrada, escaneo, tokens PKCS#11 y firma manuscrita.',
+      'Firmaware: app Kotlin Multiplatform para Android y escritorio (iOS en preparación) con biblioteca cifrada, escaneo, tokens PKCS#11 y firma manuscrita.',
       'Validación de firmas en web y móvil.',
     ],
     stack: ['Kotlin Multiplatform', 'Compose', 'Flutter', 'PKI'],
