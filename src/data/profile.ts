@@ -6,7 +6,7 @@ export const profile = {
   handle: 'RKOrtega',
   role: 'Arquitecto de software · Full Stack',
   summary:
-    'Convierto ideas y procesos en software que funciona de punta a punta: arquitectura, backend, web, móvil e inteligencia artificial integrada donde suma. De la primera línea al despliegue.',
+    'Me gustan los problemas donde equivocarse cuesta caro. Ahí diseño la arquitectura, escribo el código de punta a punta y pongo a trabajar a la IA con reglas, no con suerte.',
   links: {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
