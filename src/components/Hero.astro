@@ -7,6 +7,13 @@ import { profile } from '../data/profile';
 const found = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/avatar.{jpg,jpeg,png,webp}', { eager: true }));
 const avatar = found[0]?.default;
 const initials = profile.name.split(' ').map((w) => w[0]).join('');
+
+// Orbiting "moons": the core stack (src/data/profile.ts `stack`), official Simple Icons marks.
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>('../assets/icons/*.svg', { eager: true });
+const moons = [
+  ['openjdk', 'Java'], ['springboot', 'Spring Boot'], ['kotlin', 'Kotlin'], ['rust', 'Rust'],
+  ['angular', 'Angular'], ['react', 'React'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'],
+].map(([slug, name]) => ({ name, Svg: icons[`../assets/icons/${slug}.svg`].default }));
 ---
 
 <section class="wrap hero" aria-labelledby="hero-title">
@@ -20,10 +27,21 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
       <a class="btn ghost" href="#contacto">Contactar</a>
     </div>
   </div>
-  <div class="avatar">
-    {avatar
-      ? <Image src={avatar} alt={profile.name} widths={[320, 640]} sizes="20rem" priority />
-      : <span class="mono initials" aria-hidden="true">{initials}</span>}
+  <div class="planet">
+    <div class="avatar">
+      {avatar
+        ? <Image src={avatar} alt={profile.name} widths={[320, 640]} sizes="20rem" priority />
+        : <span class="mono initials" aria-hidden="true">{initials}</span>}
+    </div>
+    <span class="ring" aria-hidden="true"></span>
+    <ul class="moons" aria-label="Tecnologías principales">
+      {moons.map(({ name, Svg }, i) => (
+        <li style={`--i: ${i}; --n: ${moons.length}`} title={name}>
+          <Svg width={20} height={20} fill="currentColor" aria-hidden="true" />
+          <span class="sr-only">{name}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -39,8 +57,30 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
   .btn:hover { background: var(--primary); color: var(--bg); }
   .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
   .ghost:hover { background: var(--surface); color: var(--text); }
-  .avatar { justify-self: center; width: min(20rem, 70vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
-  @media (max-width: 63.99rem) { .avatar { order: -1; justify-self: start; width: 8rem; } .initials { font-size: 2.5rem; } }
+  /* planet: avatar plus a tilted elliptical orbit; moons pass behind (top half) and in front (bottom half) */
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .planet { --size: min(18rem, 60vw); position: relative; justify-self: center; width: var(--size); aspect-ratio: 1; margin-block: 2rem; }
+  .avatar { position: absolute; inset: 0; z-index: 2; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+  .ring { position: absolute; left: 50%; top: 50%; width: 136%; height: 44%; border: 1px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%) rotate(-14deg); z-index: 1; pointer-events: none; }
+  /* no transform here: it would create a stacking context and moons could not pass behind the avatar */
+  .moons { list-style: none; margin: 0; padding: 0; }
+  .moons li {
+    --rx: calc(var(--size) * .68); --ry: calc(var(--size) * .22);
+    position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem;
+    display: grid; place-items: center; border-radius: 50%; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line);
+    --x: calc(cos(var(--a)) * var(--rx)); --y: calc(sin(var(--a)) * var(--ry));
+    /* ellipse point rotated by the ring tilt (-14deg) */
+    transform: translate(calc(var(--x) * cos(-14deg) - var(--y) * sin(-14deg)), calc(var(--x) * sin(-14deg) + var(--y) * cos(-14deg))) scale(calc(.85 + sin(var(--a)) * .15));
+    /* sin >= 0 is the near half of the orbit: above the avatar (z 2) */
+    z-index: calc(round(down, sin(var(--a)) + 1, 1) * 2 + 1);
+    animation: orbit 40s linear infinite; animation-delay: calc(-40s * var(--i) / var(--n));
+  }
+  @keyframes orbit { to { --a: 360deg; } }
+  .planet:hover .moons li { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .moons li { animation-play-state: paused; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 63.99rem) { .planet { order: -1; --size: 10rem; margin-block: 1rem 2rem; } .moons li { width: 2rem; height: 2rem; margin: -1rem; } .moons :global(svg) { width: 16px; height: 16px; } .initials { font-size: 2.5rem; } }
   .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .initials { font-size: clamp(3rem, 8vw, 5rem); color: var(--muted); }
 </style>
