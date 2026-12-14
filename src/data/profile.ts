@@ -14,6 +14,15 @@ export const profile = {
   },
 };
 
+// Services offered; each backed by a row in docs/evidence.md.
+export const services = [
+  { title: 'Migración de servicios', text: 'De microservicios a monolito modular o al revés, por módulo y sin reescribir el negocio.' },
+  { title: 'Desarrollo web', text: 'Aplicaciones y sitios con Angular, React y Astro, accesibles y probadas de punta a punta.' },
+  { title: 'Arquitectura de software', text: 'Monolitos modulares, Clean/DDD, contratos gRPC, seguridad centralizada y despliegue blue/green.' },
+  { title: 'Análisis de sistemas', text: 'Requisitos, especificación y plan antes del código (Spec-Driven Development), con trazabilidad hasta las pruebas.' },
+  { title: 'Implementación de agentes de IA', text: 'Agentes con RAG y respuestas verificables, y flujos multiagente para equipos de desarrollo.' },
+];
+
 // Solutions derived from the andeswareec repositories (private): capabilities only, no code or links.
 export const solutions = [
   {

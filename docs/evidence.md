@@ -19,4 +19,9 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Blue/green, rollback, e2e | `deploy/README.md` | verificado (entorno local) |
 | CI/CD reutilizable | `devops-templates/README.md` | verificado |
 | Proyectos open source | API pública de GitHub, RKOrtega94 | verificado |
+| Servicio: migración de servicios | `monolith/README.md` (servicios Spring Boot consolidados, separables), `invoicing-local-stack/README.md` (repos extraídos del monorepo `invoicing-ms`) | verificado |
+| Servicio: desarrollo web | `omniweb` (Angular), `salonware` (React/Inertia), este repo (Astro), e2e en `deploy/e2e` | verificado |
+| Servicio: arquitectura | `omniweb/CLAUDE.md` (Clean/DDD), `monolith`, `lib-commons-grpc`, `deploy/README.md` | verificado |
+| Servicio: análisis de sistemas | `docs/features/` + `docs/SDD.md` en monolith, omniweb, andesware-contable-agentic | verificado |
+| Servicio: agentes de IA | `andesware-contable-agentic`, `spring-sdd-kit` | verificado |
 | Experiencia laboral, educación, años | n/a | **falta**: LinkedIn no accesible |
