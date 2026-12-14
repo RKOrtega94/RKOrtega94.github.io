@@ -6,7 +6,7 @@ export const profile = {
   handle: 'RKOrtega',
   role: 'Arquitecto de software · Full Stack',
   summary:
-    'Me gustan los problemas donde equivocarse cuesta caro. Ahí diseño la arquitectura, escribo el código de punta a punta y pongo a trabajar a la IA con reglas, no con suerte.',
+    'Más de 5 años llevando sistemas distribuidos con Java y Spring Boot de «funciona» a «se puede mantener»: microservicios, eventos con Kafka, DDD, CQRS y despliegues automatizados. Hoy también construyo con IA, pero con método: primero la especificación, después el código.',
   links: {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
