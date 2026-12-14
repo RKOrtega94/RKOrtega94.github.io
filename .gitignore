@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # graphify knowledge graph (local, regenerated)
 graphify-out/
+
+# third-party design skills without a declared license (or heavy assets): local only, copied from omniweb
+.claude/skills/design-taste-frontend/
+.claude/skills/unslop/
+.claude/skills/impeccable/
+.claude/skills/ui-ux-pro-max/

@@ -25,7 +25,7 @@ const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.pn
             const Svg = Icon(slug);
             return (
               <li>
-                <span class="tile"><Svg width={20} height={20} fill={brands[slug].hex} aria-hidden="true" /></span>
+                <span class="tile"><Svg width={16} height={16} fill="currentColor" aria-hidden="true" /></span>
                 {brands[slug].name}
               </li>
             );
@@ -45,12 +45,12 @@ const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.pn
   .app + .app { margin-top: 3.5rem; }
   header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1rem; }
   h3 { font-size: 1.35rem; margin: 0; }
-  .platforms { color: var(--accent); font-size: .85rem; margin: 0; }
+  .platforms { color: var(--muted); font-size: .85rem; margin: 0; }
   .feature { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
   .stack { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; list-style: none; margin: 1rem 0 0; padding: 0; }
   .stack li { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
-  /* light tile so dark brand marks (Rust, Keycloak) stay visible on the dark theme */
-  .tile { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: #f4f6fa; }
+  /* official marks in one text color: the screenshots carry the color, not the chrome */
+  .tile { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; border: 1px solid var(--line); color: var(--text); }
   .strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 1rem 0 0; padding: 0 0 .75rem; }
   .strip li { flex: 0 0 auto; scroll-snap-align: start; }
   .strip img { display: block; width: 240px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }

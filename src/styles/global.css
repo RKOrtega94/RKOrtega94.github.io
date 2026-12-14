@@ -25,12 +25,14 @@ body {
 }
 a { color: var(--primary); }
 a:hover { color: var(--text); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .mono { font-family: var(--font-mono), ui-monospace, monospace; }
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: 1.25rem; }
 .section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
-.section-title { font-size: 1.6rem; margin: 0 0 2rem; }
+.section-title { font-size: 1.5rem; font-weight: 600; margin: 0 0 2rem; }
+.section-title:has(+ .intro) { margin-bottom: .75rem; }
+.intro { color: var(--muted); font-size: 1.125rem; margin: 0 0 2.5rem; max-width: 40rem; }
 .section-title::before { content: '// ' / ''; color: var(--accent); font-family: var(--font-mono), monospace; }
 .skip {
   position: absolute; left: 1rem; top: -3rem;

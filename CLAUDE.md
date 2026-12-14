@@ -11,6 +11,7 @@ npm run preview
 
 ## Astro: official docs only
 - Before writing Astro code, use the `astro` skill (`.claude/skills/astro/`, rules extracted from docs.astro.build with sources) and, for anything not there, the Astro Docs MCP (`mcp__astro-docs__search_astro_docs`, `.mcp.json`). Never rely on memory: models know older Astro APIs.
+- Design skills (local only, gitignored; copied from omniweb): `unslop` (direction: exact, technical, sober; one UI accent cyan; amber only for the `//` section signature), `design-taste-frontend`, `impeccable`, `ui-ux-pro-max`.
 - Markup: `semantic-html` skill. Visual direction: `frontend-design`. UI review: `web-design-guidelines`.
 
 ## Content: no assumptions

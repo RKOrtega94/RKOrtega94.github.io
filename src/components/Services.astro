@@ -17,8 +17,10 @@ import { services } from '../data/profile';
 </section>
 
 <style>
-  ul { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); list-style: none; margin: 0; padding: 0; }
-  li { border-top: 2px solid var(--primary); padding-top: 1rem; }
-  h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; gap: .25rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { li { grid-template-columns: 18rem 1fr; } }
+  h3 { font-size: 1.125rem; font-weight: 600; margin: 0; }
   p { color: var(--muted); margin: 0; }
 </style>
