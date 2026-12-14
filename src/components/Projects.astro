@@ -1,17 +1,21 @@
 ---
-import { projects } from '../data/profile';
+import { content, getLang, ui } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { projects } = content[lang];
 ---
 
 <section id="proyectos" class="section" aria-labelledby="projects-title">
   <div class="wrap">
-    <h2 id="projects-title" class="section-title">Open source</h2>
+    <h2 id="projects-title" class="section-title">{t.projects}</h2>
     <ul class="grid">
       {projects.map((p) => (
         <li>
           <article>
             <h3 class="mono"><a href={p.url}>{p.name}</a></h3>
             <p>{p.description}</p>
-            <ul class="tags" aria-label="Tecnologías">
+            <ul class="tags" aria-label={t.techs}>
               {p.tags.map((t) => <li>{t}</li>)}
             </ul>
           </article>

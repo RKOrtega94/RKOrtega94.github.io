@@ -1,30 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Ai from '../components/Ai.astro';
-import Solutions from '../components/Solutions.astro';
-import Apps from '../components/Apps.astro';
-import Stack from '../components/Stack.astro';
-import Projects from '../components/Projects.astro';
-import Experience from '../components/Experience.astro';
-import Contact from '../components/Contact.astro';
-import { profile } from '../data/profile';
+import Home from '../components/Home.astro';
 ---
 
-<Base title={`${profile.name} · ${profile.role}`} description={profile.summary}>
-  <Header />
-  <main id="main">
-    <Hero />
-    <Services />
-    <Ai />
-    <Solutions />
-    <Apps />
-    <Stack />
-    <Projects />
-    <Experience />
-    <Contact />
-  </main>
-  <footer class="wrap mono site-footer">© {new Date().getFullYear()} {profile.name}</footer>
-</Base>
+<Home />

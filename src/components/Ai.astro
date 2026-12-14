@@ -1,11 +1,15 @@
 ---
-import { ai } from '../data/profile';
+import { content, getLang, ui } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { ai } = content[lang];
 ---
 
 <section id="ia" class="section" aria-labelledby="ai-title">
   <div class="wrap">
-    <h2 id="ai-title" class="section-title">Inteligencia artificial</h2>
-    <p class="intro">Del marco de trabajo para desarrollar con agentes a la IA dentro de tus aplicaciones.</p>
+    <h2 id="ai-title" class="section-title">{t.aiTitle}</h2>
+    <p class="intro">{t.aiIntro}</p>
     <ol>
       {ai.map((a, i) => (
         <li>
@@ -13,7 +17,7 @@ import { ai } from '../data/profile';
           <h3>{a.title}</h3>
           <p class="text">{a.text}</p>
           <ul class="points">{a.points.map((p) => <li>{p}</li>)}</ul>
-          <ul class="mono tags" aria-label="Tecnologías">{a.stack.map((t) => <li>{t}</li>)}</ul>
+          <ul class="mono tags" aria-label={t.techs}>{a.stack.map((t) => <li>{t}</li>)}</ul>
         </li>
       ))}
     </ol>

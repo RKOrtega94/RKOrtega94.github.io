@@ -1,11 +1,15 @@
 ---
-import { solutions } from '../data/profile';
+import { content, getLang, ui } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { solutions } = content[lang];
 ---
 
 <section id="soluciones" class="section" aria-labelledby="solutions-title">
   <div class="wrap">
-    <h2 id="solutions-title" class="section-title">Soluciones</h2>
-    <p class="intro">Lo que puedo resolver para tu negocio, con productos que ya construí.</p>
+    <h2 id="solutions-title" class="section-title">{t.solutions}</h2>
+    <p class="intro">{t.solutionsIntro}</p>
     <ol>
       {solutions.map((s, i) => (
         <li>
@@ -16,7 +20,7 @@ import { solutions } from '../data/profile';
             <ul class="built">
               {s.built.map((b) => <li>{b}</li>)}
             </ul>
-            <ul class="tags" aria-label="Tecnologías">
+            <ul class="tags" aria-label={t.techs}>
               {s.stack.map((t) => <li>{t}</li>)}
             </ul>
           </article>

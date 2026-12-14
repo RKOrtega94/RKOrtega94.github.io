@@ -1,31 +1,56 @@
 ---
-import { profile } from '../data/profile';
+import { content, getLang, homePath, ui } from '../i18n/ui';
 
-const nav = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#ia', label: 'IA' },
-  { href: '#soluciones', label: 'Soluciones' },
-  { href: '#apps', label: 'Apps' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#proyectos', label: 'Open source' },
-  { href: '#contacto', label: 'Contacto' },
-];
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { profile } = content[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const nav = Object.entries(t.nav).map(([id, label]) => ({ href: `#${id}`, label }));
 ---
 
 <header class="wrap">
-  <a class="brand mono" href="/">{profile.handle}<span>.dev</span></a>
-  <nav aria-label="Principal">
-    <ul>
+  <a class="brand mono" href={homePath(lang)}>{profile.handle}<span>.dev</span></a>
+  <nav aria-label={t.navLabel}>
+    <!-- below 64rem the list is a popover opened by this button (no JS needed to open it) -->
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-label={t.menu}>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+    </button>
+    <ul id="site-menu" popover>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
   </nav>
+  <a class="lang mono" href={homePath(other)} hreflang={other} lang={other} data-lang={other} aria-label={ui[other].switchTo}>{other.toUpperCase()}</a>
 </header>
 
+<script>
+  // Remember an explicit language choice (read by the detection script in Base.astro).
+  document.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang!); } catch {} }),
+  );
+  // Close the mobile menu after picking a section.
+  const menu = document.getElementById('site-menu');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (menu.matches(':popover-open')) menu.hidePopover(); }));
+</script>
+
 <style>
-  header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
-  .brand { color: var(--text); text-decoration: none; font-weight: 500; }
+  header { display: flex; gap: 1rem; align-items: center; padding-block: 1.25rem; }
+  .brand { color: var(--text); text-decoration: none; font-weight: 500; margin-right: auto; }
   .brand span { color: var(--primary); }
-  ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-  ul a { color: var(--muted); text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul a { color: var(--muted); text-decoration: none; transition: color .15s ease-out; }
   ul a:hover { color: var(--text); }
+  .lang { color: var(--muted); text-decoration: none; font-size: .8125rem; border: 1px solid var(--line); border-radius: 6px; padding: .375rem .5rem; min-width: 2.75rem; text-align: center; }
+  .lang:hover { color: var(--text); }
+  .menu-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  /* mobile: popover panel under the header */
+  #site-menu { inset: 4.5rem 1.25rem auto auto; margin: 0; padding: .5rem; min-width: 12rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); }
+  #site-menu a { display: block; padding: .625rem .75rem; border-radius: 8px; }
+  #site-menu a:hover { background: var(--bg); }
+  @media (min-width: 64rem) {
+    .menu-btn { display: none; }
+    /* desktop: the popover list is shown inline, as a normal nav */
+    #site-menu { display: flex; gap: 1.25rem; position: static; inset: auto; padding: 0; min-width: 0; background: none; border: 0; overflow: visible; }
+    #site-menu a { display: inline-block; padding: .5rem 0; }
+    #site-menu a:hover { background: none; }
+  }
 </style>
