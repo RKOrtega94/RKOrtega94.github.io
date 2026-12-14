@@ -28,4 +28,9 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Servicio: agentes de IA | `andesware-contable-agentic`, `spring-sdd-kit` | verificado |
 | Banners y capturas de Salonware (`src/assets/apps/salonware/`) | capturas reales con Playwright de `https://e2e-salon.salonware.localhost` (datos de demostración), generador `banners.cjs` | verificado |
 | Stack de Salonware (íconos Simple Icons 16.41.0, `src/assets/icons/`) | `salonware/Cargo.toml` (laravel-rust con postgres y redis), `salonware/package.json` (React, Inertia, TypeScript, Tailwind, Vite), realm Keycloak `salon` | verificado |
+| IA: marcos de trabajo (kits SDD multiagente, roles, dos compuertas, variantes Java/Rust/Python) | `spring-sdd-kit/README.md`, `rust-sdd-kit`, `py-sdd-starter-kit` | verificado |
+| IA: agente contable (RAG, NO VERIFICADO, cálculos por código, Ollama/Claude) | `andesware-contable-agentic/pyproject.toml`, `README.md` | verificado |
+| IA: asistente en la app (permisos del usuario, nunca borra, confirmación, auditoría con hash, PII enmascarada, Spring AI, SSE) | `monolith/docs/AGENT.md` §1-2, `monolith/gradle/libs.versions.toml` (spring-ai 2.0.2) | verificado; emisión solo en ambiente de **pruebas** del SRI |
+| IA: servidor MCP Streamable HTTP con JWT Keycloak | `andesware-contable-agentic` rama `dev`: `src/agent/infrastructure/inbound/mcp/{app,auth}.py` | verificado en rama `dev` (no en `main`) |
+| IA: cliente MCP (allowlist, token de servicio, tolerancia a fallos) | `monolith/docs/AGENT.md` §2.6, `modules/agent/infrastructure/.../mcp/`, mcp-java-sdk 2.2.0 | verificado; apagado por defecto |
 | Experiencia laboral, educación, años | n/a | **falta**: LinkedIn no accesible |

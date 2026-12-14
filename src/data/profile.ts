@@ -25,6 +25,46 @@ export const services = [
 ];
 
 // Solutions derived from the andeswareec repositories (private): capabilities only, no code or links.
+export const ai = [
+  {
+    title: 'Marcos de trabajo para desarrollar con IA',
+    text: 'Kits multiagente de Spec-Driven Development para Claude Code: SPEC, PLAN, TASKS, implementación y validación, con roles separados.',
+    points: [
+      'Orquestador, implementador, explorador de solo lectura, revisor que nunca edita y QA bajo demanda.',
+      'Dos compuertas antes de escribir código: aprobar SPEC y PLAN, y autorizar la implementación.',
+      'Variantes para Java/Spring Boot, Rust y Python.',
+    ],
+    stack: ['Claude Code', 'Go', 'SDD'],
+  },
+  {
+    title: 'Generación de agentes',
+    text: 'Agentes que responden con fuentes y dicen cuando no saben, en dominios donde un error cuesta dinero.',
+    points: [
+      'Agente contable para Ecuador: RAG sobre una base de conocimiento verificada, con "NO VERIFICADO" cuando no hay respaldo.',
+      'Cálculos tributarios hechos por código, no por el modelo; corre con modelos locales o en la nube.',
+    ],
+    stack: ['Python', 'FastAPI', 'pgvector', 'Ollama', 'Claude'],
+  },
+  {
+    title: 'Integración de IA en aplicaciones',
+    text: 'Un asistente dentro de la app de facturación que entiende instrucciones en lenguaje natural, consulta datos y prepara comprobantes.',
+    points: [
+      'Actúa solo con los permisos de quien pregunta, nunca borra y toda modificación espera confirmación.',
+      'Auditoría sin el texto del usuario: solo su hash, y datos personales enmascarados ante el modelo.',
+    ],
+    stack: ['Spring AI', 'Spring Boot', 'SSE', 'PostgreSQL'],
+  },
+  {
+    title: 'Servidores y clientes MCP',
+    text: 'Model Context Protocol para conectar agentes con conocimiento y herramientas propias, de forma controlada.',
+    points: [
+      'Servidor MCP (Streamable HTTP) que expone la base de conocimiento contable y calculadoras, protegido con JWT de Keycloak.',
+      'Cliente MCP en el monolito con lista de herramientas permitidas, token de servicio y tolerancia a fallos: si el MCP cae, el agente sigue.',
+    ],
+    stack: ['MCP', 'Python', 'Java MCP SDK', 'Keycloak'],
+  },
+];
+
 export const solutions = [
   {
     id: 'facturacion',
