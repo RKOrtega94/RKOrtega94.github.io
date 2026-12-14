@@ -33,7 +33,6 @@ const moons = [
         ? <Image src={avatar} alt={profile.name} widths={[320, 640]} sizes="20rem" priority />
         : <span class="mono initials" aria-hidden="true">{initials}</span>}
     </div>
-    <span class="ring" aria-hidden="true"></span>
     <ul class="moons" aria-label="Tecnologías principales">
       {moons.map(({ name, Svg }, i) => (
         <li style={`--i: ${i}; --n: ${moons.length}`} title={name}>
@@ -61,7 +60,6 @@ const moons = [
   @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
   .planet { --size: min(18rem, 60vw); position: relative; justify-self: center; width: var(--size); aspect-ratio: 1; margin-block: 2rem; }
   .avatar { position: absolute; inset: 0; z-index: 2; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
-  .ring { position: absolute; left: 50%; top: 50%; width: 136%; height: 44%; border: 1px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%) rotate(-14deg); z-index: 1; pointer-events: none; }
   /* no transform here: it would create a stacking context and moons could not pass behind the avatar */
   .moons { list-style: none; margin: 0; padding: 0; }
   .moons li {
@@ -70,7 +68,7 @@ const moons = [
     display: grid; place-items: center; border-radius: 50%; color: var(--text);
     background: var(--surface); border: 1px solid var(--line);
     --x: calc(cos(var(--a)) * var(--rx)); --y: calc(sin(var(--a)) * var(--ry));
-    /* ellipse point rotated by the ring tilt (-14deg) */
+    /* ellipse point rotated by the orbit tilt (-14deg) */
     transform: translate(calc(var(--x) * cos(-14deg) - var(--y) * sin(-14deg)), calc(var(--x) * sin(-14deg) + var(--y) * cos(-14deg))) scale(calc(.85 + sin(var(--a)) * .15));
     /* sin >= 0 is the near half of the orbit: above the avatar (z 2) */
     z-index: calc(round(down, sin(var(--a)) + 1, 1) * 2 + 1);
