@@ -21,6 +21,7 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Proyectos open source | API pública de GitHub, RKOrtega94 | verificado |
 | Servicio: migración de servicios | `monolith/README.md` (servicios Spring Boot consolidados, separables), `invoicing-local-stack/README.md` (repos extraídos del monorepo `invoicing-ms`) | verificado |
 | Servicio: desarrollo web | `omniweb` (Angular), `salonware` (React/Inertia), este repo (Astro), e2e en `deploy/e2e` | verificado |
+| Servicio: desarrollo móvil | `signer`, `billing` (Flutter); `firmaware-kt` (KMP/Compose: `androidApp`, 31 archivos `androidMain`, `iosApp/iOSApp.swift`); `kmp-signer` (artefactos Android e iOS arm64) | verificado; Swift solo como punto de entrada iOS |
 | Servicio: arquitectura | `omniweb/CLAUDE.md` (Clean/DDD), `monolith`, `lib-commons-grpc`, `deploy/README.md` | verificado |
 | Servicio: análisis de sistemas | `docs/features/` + `docs/SDD.md` en monolith, omniweb, andesware-contable-agentic | verificado |
 | Servicio: agentes de IA | `andesware-contable-agentic`, `spring-sdd-kit` | verificado |
