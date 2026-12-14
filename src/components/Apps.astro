@@ -1,7 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { apps } from '../data/profile';
+import { apps, brands } from '../data/profile';
+
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>('../assets/icons/*.svg', { eager: true });
+const Icon = (slug: string) => icons[`../assets/icons/${slug}.svg`].default;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/apps/*/*.png', { eager: true });
 const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.png`].default;
@@ -17,6 +20,17 @@ const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.pn
           <p class="mono platforms">{app.platforms}</p>
         </header>
         <Image class="feature" src={img(app.id, 'feature')} alt={`${app.name}: ${app.tagline}`} widths={[512, 1024]} sizes="(max-width: 68rem) 100vw, 68rem" />
+        <ul class="stack" aria-label={`Stack de ${app.name}`}>
+          {app.stack.map((slug) => {
+            const Svg = Icon(slug);
+            return (
+              <li>
+                <span class="tile"><Svg width={20} height={20} fill={brands[slug].hex} aria-hidden="true" /></span>
+                {brands[slug].name}
+              </li>
+            );
+          })}
+        </ul>
         <ul class="strip" tabindex="0" aria-label={`Capturas de ${app.name}`}>
           {app.shots.map((caption, i) => (
             <li><Image src={img(app.id, `shot-${i + 1}`)} alt={`${app.name}: ${caption}`} width={240} densities={[1, 2]} /></li>
@@ -33,6 +47,10 @@ const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.pn
   h3 { font-size: 1.35rem; margin: 0; }
   .platforms { color: var(--accent); font-size: .85rem; margin: 0; }
   .feature { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  .stack { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+  .stack li { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  /* light tile so dark brand marks (Rust, Keycloak) stay visible on the dark theme */
+  .tile { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: #f4f6fa; }
   .strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 1rem 0 0; padding: 0 0 .75rem; }
   .strip li { flex: 0 0 auto; scroll-snap-align: start; }
   .strip img { display: block; width: 240px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }

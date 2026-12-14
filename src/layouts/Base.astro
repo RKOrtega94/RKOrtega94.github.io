@@ -1,12 +1,27 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import { profile } from '../data/profile';
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+// schema.org Person: helps search engines link this site to the same person on GitHub and LinkedIn
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description,
+  url: Astro.site?.href,
+  email: `mailto:${profile.links.email}`,
+  sameAs: [profile.links.github, profile.links.linkedin],
+  knowsAbout: ['Facturación electrónica SRI', 'Firma electrónica', 'Arquitectura de software', 'Kotlin Multiplatform', 'Spring Boot', 'Agentes de IA'],
+});
 ---
 
 <html lang="es">
@@ -18,9 +33,21 @@ const { title, description } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
     <meta name="theme-color" content="#0b1020" />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />

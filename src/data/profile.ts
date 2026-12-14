@@ -82,12 +82,35 @@ export const solutions = [
 ];
 
 // Store-style banners in src/assets/apps/<id>/ (feature.png + shot-N.png), generated from real captures of each app.
+// Brand names and colors from Simple Icons 16.41.0 (icons in src/assets/icons/<slug>.svg).
+export const brands: Record<string, { name: string; hex: string }> = {
+  rust: { name: 'Rust', hex: '#000000' },
+  postgresql: { name: 'PostgreSQL', hex: '#4169E1' },
+  redis: { name: 'Redis', hex: '#FF4438' },
+  react: { name: 'React', hex: '#61DAFB' },
+  inertia: { name: 'Inertia', hex: '#9553E9' },
+  typescript: { name: 'TypeScript', hex: '#3178C6' },
+  tailwindcss: { name: 'Tailwind CSS', hex: '#06B6D4' },
+  vite: { name: 'Vite', hex: '#9135FF' },
+  keycloak: { name: 'Keycloak', hex: '#4D4D4D' },
+  kotlin: { name: 'Kotlin', hex: '#7F52FF' },
+  jetpackcompose: { name: 'Compose Multiplatform', hex: '#4285F4' },
+  android: { name: 'Android', hex: '#3DDC84' },
+  firebase: { name: 'Firebase', hex: '#DD2C00' },
+  sqlite: { name: 'SQLite', hex: '#003B57' },
+  ktor: { name: 'Ktor', hex: '#087CFA' },
+  flutter: { name: 'Flutter', hex: '#02569B' },
+  dart: { name: 'Dart', hex: '#0175C2' },
+};
+
 export const apps = [
   {
     id: 'salonware',
     name: 'Salonware',
     platforms: 'Web, adaptada a móvil',
     tagline: 'Agenda, clientes y caja para salones de belleza, barberías y spas.',
+    // Verified in salonware/Cargo.toml (laravel-rust, postgres, redis), package.json and the Keycloak realm "salon".
+    stack: ['rust', 'postgresql', 'redis', 'react', 'inertia', 'typescript', 'tailwindcss', 'vite', 'keycloak'],
     shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
   },
 ];
