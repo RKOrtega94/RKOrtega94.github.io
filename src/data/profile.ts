@@ -81,6 +81,17 @@ export const solutions = [
   },
 ];
 
+// Store-style banners in src/assets/apps/<id>/ (feature.png + shot-N.png), generated from real captures of each app.
+export const apps = [
+  {
+    id: 'salonware',
+    name: 'Salonware',
+    platforms: 'Web, adaptada a móvil',
+    tagline: 'Agenda, clientes y caja para salones de belleza, barberías y spas.',
+    shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
+  },
+];
+
 export const stack: Record<string, string[]> = {
   Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'FastAPI', 'Keycloak', 'Node.js', 'PHP', 'gRPC', 'Apache Kafka', 'Gradle'],
   'Frontend y móvil': ['TypeScript', 'JavaScript', 'Angular', 'React', 'Astro', 'Flutter', 'Dart', 'Kotlin Multiplatform'],

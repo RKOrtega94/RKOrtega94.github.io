@@ -26,4 +26,5 @@ Regla: todo texto de `src/data/profile.ts` debe tener aquí su fuente. Sin fuent
 | Servicio: arquitectura | `omniweb/CLAUDE.md` (Clean/DDD), `monolith`, `lib-commons-grpc`, `deploy/README.md` | verificado |
 | Servicio: análisis de sistemas | `docs/features/` + `docs/SDD.md` en monolith, omniweb, andesware-contable-agentic | verificado |
 | Servicio: agentes de IA | `andesware-contable-agentic`, `spring-sdd-kit` | verificado |
+| Banners y capturas de Salonware (`src/assets/apps/salonware/`) | capturas reales con Playwright de `https://e2e-salon.salonware.localhost` (datos de demostración), generador `banners.cjs` | verificado |
 | Experiencia laboral, educación, años | n/a | **falta**: LinkedIn no accesible |
