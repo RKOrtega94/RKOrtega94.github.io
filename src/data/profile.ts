@@ -6,7 +6,7 @@ export const profile = {
   handle: 'RKOrtega',
   role: 'Arquitecto de software · Full Stack',
   summary:
-    'Diseño y construyo productos completos: facturación electrónica, firma digital, SaaS e IA aplicada. Del backend y la arquitectura a la web, el móvil y el despliegue.',
+    'Construyo software que factura, firma y responde: facturación electrónica para el SRI, firma digital, SaaS y agentes de IA que citan sus fuentes. De la arquitectura al despliegue, en web y móvil.',
   links: {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
@@ -47,7 +47,7 @@ export const ai = [
   },
   {
     title: 'Integración de IA en aplicaciones',
-    text: 'Un asistente dentro de la app de facturación que entiende instrucciones en lenguaje natural, consulta datos y prepara comprobantes.',
+    text: 'Con Spring AI: un asistente dentro de la app de facturación que entiende instrucciones en lenguaje natural, consulta datos y prepara comprobantes.',
     points: [
       'Actúa solo con los permisos de quien pregunta, nunca borra y toda modificación espera confirmación.',
       'Auditoría sin el texto del usuario: solo su hash, y datos personales enmascarados ante el modelo.',
@@ -156,7 +156,7 @@ export const apps = [
 ];
 
 export const stack: Record<string, string[]> = {
-  Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'FastAPI', 'Keycloak', 'Node.js', 'PHP', 'gRPC', 'Apache Kafka', 'Gradle'],
+  Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'Spring AI', 'FastAPI', 'Keycloak', 'Node.js', 'PHP', 'gRPC', 'Apache Kafka', 'Gradle'],
   'Frontend y móvil': ['TypeScript', 'JavaScript', 'Angular', 'React', 'Astro', 'Flutter', 'Dart', 'Kotlin Multiplatform'],
   'Bases de datos': ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'Redis'],
   'Cloud y DevOps': ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'TeamCity'],
