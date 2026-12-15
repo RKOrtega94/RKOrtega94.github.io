@@ -5,10 +5,10 @@ const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const { stack } = content[lang];
 
-// Official marks from Simple Icons 16.41.0 (src/assets/icons). gRPC uses the Protocol Buffers mark (protobuf.svg, redrawn); AWS has no mark there: it shows initials.
+// Official marks from Simple Icons 16.41.0 (src/assets/icons). gRPC uses the Protocol Buffers mark (protobuf.svg, redrawn); AWS comes from Devicon (MIT). A name without a mark shows initials.
 const slugs: Record<string, string> = {
   Java: 'openjdk', Kotlin: 'kotlin', Rust: 'rust', Python: 'python', 'Spring Boot': 'springboot', 'Spring Security': 'springsecurity',
-  'Spring AI': 'spring', FastAPI: 'fastapi', Keycloak: 'keycloak', 'Node.js': 'nodedotjs', PHP: 'php', 'Apache Kafka': 'apachekafka', gRPC: 'protobuf',
+  'Spring AI': 'spring', FastAPI: 'fastapi', Keycloak: 'keycloak', 'Node.js': 'nodedotjs', PHP: 'php', 'Apache Kafka': 'apachekafka', gRPC: 'protobuf', AWS: 'amazonwebservices',
   Gradle: 'gradle', TypeScript: 'typescript', JavaScript: 'javascript', Angular: 'angular', React: 'react', Astro: 'astro',
   Flutter: 'flutter', Dart: 'dart', 'Kotlin Multiplatform': 'kotlin', PostgreSQL: 'postgresql', pgvector: 'postgresql', MySQL: 'mysql',
   MongoDB: 'mongodb', Redis: 'redis', Docker: 'docker', Kubernetes: 'kubernetes', 'GitHub Actions': 'githubactions',
