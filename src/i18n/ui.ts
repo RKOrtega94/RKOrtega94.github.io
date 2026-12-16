@@ -43,7 +43,7 @@ export const ui = {
     form: {
       name: 'Nombre', email: 'Correo', message: 'Mensaje', send: 'Enviar mensaje', required: 'Todos los campos son obligatorios.',
       sending: 'Enviando…', success: 'Mensaje enviado. Te responderé pronto.', error: 'No se pudo enviar el mensaje.', errorMail: 'Escríbeme por correo',
-      privacy: 'El mensaje se envía mediante Web3Forms.',
+      privacy: 'Tu mensaje llega a mi correo (vía Web3Forms).',
     },
     whatsappLabel: 'Escribir por WhatsApp (se abre en una pestaña nueva)',
     whatsappText: 'Hola Robinson, vi tu portafolio y quiero conversar sobre…',
@@ -82,7 +82,7 @@ export const ui = {
     form: {
       name: 'Name', email: 'Email', message: 'Message', send: 'Send message', required: 'All fields are required.',
       sending: 'Sending…', success: 'Message sent. I will reply soon.', error: 'The message could not be sent.', errorMail: 'Write to me by email',
-      privacy: 'The message is sent through Web3Forms.',
+      privacy: 'Your message reaches my email (via Web3Forms).',
     },
     whatsappLabel: 'Write on WhatsApp (opens in a new tab)',
     whatsappText: 'Hi Robinson, I saw your portfolio and would like to talk about…',

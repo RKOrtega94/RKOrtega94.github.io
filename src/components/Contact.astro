@@ -41,7 +41,7 @@ const redirect = new URL(lang === 'en' ? '/en/' : '/', Astro.site).href + '#cont
         <p class="status" role="status" aria-live="polite" data-status></p>
       </form>
     )}
-    <a class="cta" href={mailto}>{t.contactCta}</a>
+    {!showForm && <a class="cta" href={mailto}>{t.contactCta}</a>}
     <a class="mail mono" href={mailto}>{profile.links.email}</a>
     <ul>
       <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>

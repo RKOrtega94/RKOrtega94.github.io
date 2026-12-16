@@ -6,13 +6,15 @@ Decisions below were made by the orchestrator and are recorded, not reopened. We
 
 Scope amended 2026-12-15: (1) Q1 decided (hidden `redirect`), maxlength accepted, no `ClientRouter`; (2) new WhatsApp floating button (RF-16..RF-20).
 
+Amendment 2026-12-15 (persona review): privacy line reworded (RF-12); the mailto CTA button renders only when the form is hidden, the email text link and LinkedIn/GitHub stay always.
+
 ## What we are building and for whom
 
 A visitor (recruiter, client) can write a message from the Contact section without opening a mail client. The owner receives it by email via Web3Forms. The existing mailto link stays as the alternative.
 
 ## Current situation
 
-`src/components/Contact.astro` shows a lead, a mailto CTA, the email address and LinkedIn/GitHub links. Static site on GitHub Pages: no server, no adapter. Strings in `src/i18n/ui.ts` (`mailSubjects.general` exists in es and en). Must be preserved: mailto CTA and email text, section id `contacto`, `Home.astro` unchanged.
+`src/components/Contact.astro` shows a lead, a mailto CTA, the email address and LinkedIn/GitHub links. Static site on GitHub Pages: no server, no adapter. Strings in `src/i18n/ui.ts` (`mailSubjects.general` exists in es and en). Must be preserved: mailto CTA (only while the form is hidden) and email text, section id `contacto`, `Home.astro` unchanged.
 
 ## In scope
 
@@ -27,7 +29,7 @@ A visitor (recruiter, client) can write a message from the Contact section witho
 - **RF-09 Error fallback:** on error (HTTP failure, `success` false, network down) the message offers the existing mailto link.
 - **RF-10 Placement:** inside `Contact.astro`, between the lead and the existing links. No new section, no change to `Home.astro`.
 - **RF-11 i18n:** every label, button text, status message and the privacy line live in `src/i18n/ui.ts`, es and en, same keys.
-- **RF-12 Privacy line:** one short line near the button: the message is sent via Web3Forms.
+- **RF-12 Privacy line:** one short line near the button, naming Web3Forms: es "Tu mensaje llega a mi correo (vía Web3Forms)."; en "Your message reaches my email (via Web3Forms)."
 - **RF-13 Access key:** a single constant with a one-line comment (public by design). Until the owner supplies the key it is a placeholder, and while it is, Contact renders no `<form>`, privacy line or form script: it shows exactly the CTA, email and links (the WhatsApp button is unaffected). The form renders only when `ACCESS_KEY !== 'YOUR_ACCESS_KEY'`.
 - **RF-14 Style and a11y:** existing tokens of `src/styles/global.css` only, no new colors; 4px grid; control radius 8px; visible focus ring; usable at 375px.
 - **RF-15 No extras:** no new dependency; no new claim in `profile.ts` beyond the WhatsApp number (RF-16); `docs/evidence.md` changes only for the WhatsApp number (RF-20).
@@ -97,7 +99,7 @@ A visitor (recruiter, client) can write a message from the Contact section witho
 - **CA-07 · RF-07:** Given a request in flight, when pressing send again (click or Enter), then no second request is made.
 - **CA-08 · RF-08:** Given the built HTML, then the status element has `aria-live="polite"` and is present before any submit; after submit its text changes.
 - **CA-09 · RF-09:** Given the request fails (offline or invalid key), when the response arrives, then the status shows the error and a working mailto link; fields keep their values.
-- **CA-10 · RF-10:** Given the built page, then the form sits after the lead and before the links in `#contacto`; mailto CTA and email still present; `Home.astro` has no diff.
+- **CA-10 · RF-10:** Given the built page, then the form sits after the lead and before the links in `#contacto`; email text link still present; the mailto CTA button shows only while the form is hidden (no key); `Home.astro` has no diff.
 - **CA-11 · RF-11:** Given es and en builds, then every visible form string and status message appears in `ui.ts` for both languages with the same keys, and none is hardcoded in the component.
 - **CA-12 · RF-12:** Given the built page in both languages, then one privacy line names Web3Forms.
 - **CA-13 · RF-13:** Given the source, then the key appears once, as a constant with a one-line comment; while the placeholder remains, TASKS marks live submit as blocked and the built es and en pages contain no `<form` and no `YOUR_ACCESS_KEY`; with a non-placeholder key the form renders.
