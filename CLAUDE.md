@@ -1,19 +1,27 @@
 # CLAUDE.md
 
-`rkortega_dev`: personal portfolio. Astro 7 (`astro ^7.5.1`, minimal template), npm, no integrations yet. Read `AGENTS.md` (Astro's own guide links).
+`rkortega_dev`: personal portfolio. Astro 7 (`astro ^7.5.1`, minimal template), npm, integration: `@astrojs/sitemap` (i18n es-EC/en-US, `astro.config.mjs:16`). Node `>=22.23.4` (`package.json` engines). Read `AGENTS.md` (Astro's own guide links).
 
 ## Commands
 ```bash
 npm run dev      # dev server (agents: `npx astro dev --background`, then `astro dev stop|status|logs`)
 npm run build    # static build to dist/ (only check available: no test runner yet)
 npm run preview
+npm run diagrams # regenerates src/assets/diagrams/<id>.<lang>.png (work-card diagrams); needs Graphviz `dot` + venv scripts/diagrams/.venv (requirements.txt)
 ```
+Diagram PNGs are generated: edit scripts/diagrams/generate.py and re-run, never the PNGs. Its palette is hardcoded from src/styles/global.css tokens (generate.py:22-23): change both together.
 
 ## Astro: official docs only
 - Before writing Astro code, use the `astro` skill (`.claude/skills/astro/`, rules extracted from docs.astro.build with sources) and, for anything not there, the Astro Docs MCP (`mcp__astro-docs__search_astro_docs`, `.mcp.json`). Never rely on memory: models know older Astro APIs.
 - Design skills (local only, gitignored; copied from omniweb): `unslop` (direction: exact, technical, sober; one UI accent cyan; amber only for the `//` section signature), `design-taste-frontend`, `impeccable`, `ui-ux-pro-max`.
 - i18n: Astro i18n, `es` default at `/`, `en` at `/en/` (both pages render `src/components/Home.astro`). UI strings in `src/i18n/ui.ts`; content in `src/data/profile.ts` (es) and `src/data/profile.en.ts` (en, same exports): change both. Browser language detection is a client script in `src/layouts/Base.astro` (GitHub Pages has no server).
+- Data flow: `src/i18n/ui.ts` imports both profile files as namespaces and exports `content = { es, en }` and `getLang(locale)` (`'en'` -> en, anything else -> `es`). Sections read `const { x } = content[getLang(Astro.currentLocale)]` and `ui[lang]` for UI strings. Section order is set in `src/components/Home.astro`. New section = component + entry in `Home.astro` + data in both profile files (+ strings in `ui.ts` if any).
+- Fonts: Astro Fonts API (`astro.config.mjs:10-13`), IBM Plex Sans/Mono via fontsource, CSS vars `--font-sans` / `--font-mono`. No `<link>` font tags.
+- Tech icons: official SVG only in src/assets/icons/ (never text or hand-drawn stand-ins), mapped in src/lib/icons.ts: name -> slug in `slugs`, brand hex in `brand`, `adjust` entry if contrast < 3:1 on --surface. scripts/diagrams/generate.py reads the same folder.
 - Markup: `semantic-html` skill. Visual direction: `frontend-design`. UI review: `web-design-guidelines`.
+
+## Deploy
+Push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml` (`withastro/action@v6` + `actions/deploy-pages@v5`); `site: https://rkortega94.github.io`. No manual step.
 
 ## Content: no assumptions
 - Every claim in `src/data/profile.ts` needs a source row in `docs/evidence.md`; no source, no claim. Never invent metrics, dates, employers or production status.
@@ -29,7 +37,7 @@ Agents live in `.claude/agents/`; the main session runs as `sdd-orchestrator` (`
 
 | Agent | Model | Role | Tools |
 |---|---|---|---|
-| `sdd-orchestrator` | inherit | think, architecture, delegate, decide | Agent(sdd-explorer, sdd-implementer, sdd-reviewer), Read, Grep, Glob, TodoWrite, Skill |
+| `sdd-orchestrator` | inherit | think, architecture, delegate, decide | Agent(sdd-explorer, sdd-implementer, sdd-reviewer), Read, Grep, Glob, TodoWrite, Skill, ToolSearch, Claude in Chrome (mcp__claude-in-chrome__*) |
 | `sdd-implementer` | sonnet | write specs/code/tests/docs, run checks | Read, Write, Edit, Grep, Glob, Bash, TodoWrite |
 | `sdd-explorer` | haiku | explore/read/extract, strictly read-only | Read, Grep, Glob (`permissionMode: plan`) |
 | `sdd-reviewer` | fable | review: spec compliance, then quality; reports findings, never edits | Read, Grep, Glob, Bash (git diff/log/status, targeted tests) |

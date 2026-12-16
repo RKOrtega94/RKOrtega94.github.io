@@ -31,3 +31,7 @@ graphify-out/
 .claude/skills/unslop/
 .claude/skills/impeccable/
 .claude/skills/ui-ux-pro-max/
+
+# local diagram generator env/cache (scripts/diagrams)
+scripts/diagrams/.venv/
+scripts/diagrams/.cache/
