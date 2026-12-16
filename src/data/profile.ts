@@ -122,6 +122,7 @@ export const apps = [
   {
     id: 'salonware',
     name: 'Salonware',
+    featureAlt: 'Salonware en escritorio y móvil: agenda e inicio',
     shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
   },
 ];

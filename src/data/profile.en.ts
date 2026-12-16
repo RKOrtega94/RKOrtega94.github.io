@@ -101,9 +101,10 @@ const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'probl
 };
 export const solutions = es.solutions.map((s) => ({ ...s, ...solutionText[s.id] }));
 
-const appText: Record<string, { shots: string[] }> = {
+const appText: Record<string, { featureAlt: string; shots: string[] }> = {
   salonware: {
     // The banner images themselves are in Spanish (real screenshots of the app).
+    featureAlt: 'Salonware on desktop and mobile: schedule and home',
     shots: ['Your day, per professional', 'Your salon at a glance', 'Cash register per branch', 'Clients with history', 'Team and hours'],
   },
 };

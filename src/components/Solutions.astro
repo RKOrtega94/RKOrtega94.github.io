@@ -37,6 +37,7 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
               <p class="mono status">{s.status}</p>
               {app && (
                 <div class="visual">
+                  <Image class="feature" src={img(app.id, 'feature')} alt={app.featureAlt} widths={[512, 1024]} sizes="(min-width: 64rem) 50vw, 100vw" />
                   <ul class="strip" tabindex="0" aria-label={t.appShots(app.name)}>
                     {app.shots.map((caption, n) => (
                       <li><Image src={img(app.id, `shot-${n + 1}`)} alt={`${app.name}: ${caption}`} width={180} densities={[1, 2]} /></li>
@@ -57,6 +58,7 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
             <DetailDialog id={`dlg-${s.id}`} title={s.title} status={s.status} items={s.built}>
               {app && (
                 <div class="dlg-visual">
+                  <Image class="feature" src={img(app.id, 'feature')} alt={app.featureAlt} widths={[640, 1024, 1440]} sizes="(min-width: 48rem) 45rem, 100vw" />
                   <ul class="strip big" tabindex="0" aria-label={t.appShots(app.name)}>
                     {app.shots.map((caption, n) => (
                       <li><Image src={img(app.id, `shot-${n + 1}`)} alt={`${app.name}: ${caption}`} width={240} densities={[1, 2]} /></li>
@@ -145,6 +147,7 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 .5rem; }
   .strip.big :global(img) { width: 240px; }
+  .visual :global(.feature), .dlg-visual :global(.feature) { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: var(--radius); border: 1px solid var(--line); }
   .strip li { flex: 0 0 auto; scroll-snap-align: start; }
   .strip :global(img) { display: block; width: 180px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
   .ai { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem 1.5rem; }
