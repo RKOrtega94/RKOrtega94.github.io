@@ -6,7 +6,7 @@ export const profile = {
   handle: 'RKOrtega',
   role: 'Arquitecto de software · Full Stack',
   summary:
-    'Más de 5 años llevando sistemas distribuidos con Java y Spring Boot de «funciona» a «se puede mantener»: microservicios, eventos con Kafka, DDD, CQRS y despliegues automatizados. Hoy también construyo con IA, pero con método: primero la especificación, después el código.',
+    'Más de 5 años ordenando sistemas que crecieron sin plan, para que sean fáciles de mantener y de cambiar. Trabajo con Java, Spring Boot y microservicios, con despliegues automáticos. Integro IA en tu empresa de forma segura y transparente.',
   links: {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
@@ -16,82 +16,85 @@ export const profile = {
 
 // Services offered; each backed by a row in docs/evidence.md.
 export const services = [
-  { title: 'Migración de servicios', text: 'De microservicios a monolito modular o al revés, por módulo y sin reescribir el negocio.' },
-  { title: 'Desarrollo web', text: 'Aplicaciones y sitios con Angular, React y Astro, accesibles y probadas de punta a punta.' },
-  { title: 'Desarrollo móvil', text: 'Apps nativas con Kotlin Multiplatform y Compose, como Factuware y Firmaware, para Android y escritorio (iOS en preparación). También multiplataforma con Flutter.' },
-  { title: 'Arquitectura de software', text: 'Monolitos modulares, Clean/DDD, contratos gRPC, seguridad centralizada y despliegue blue/green.' },
-  { title: 'Análisis de sistemas', text: 'Requisitos, especificación y plan antes del código (Spec-Driven Development), con trazabilidad hasta las pruebas.' },
-  { title: 'Implementación de agentes de IA', text: 'Agentes con RAG y respuestas verificables, y flujos multiagente para equipos de desarrollo.' },
+  { title: 'Migración', text: 'Paso un sistema de muchos servicios pequeños a uno solo ordenado por módulos, o al revés, por partes y sin reescribir las reglas del negocio.' },
+  { title: 'Web', text: 'Sitios y aplicaciones web con Angular, React y Astro, accesibles y probados de punta a punta.' },
+  { title: 'Móvil', text: 'Apps nativas para Android y escritorio con Kotlin Multiplatform y Compose, como Factuware y Firmaware (iOS en preparación). También apps para varias plataformas con Flutter.' },
+  { title: 'Arquitectura', text: 'Cómo organizar un sistema para que crezca sin volverse un problema: módulos claros (Clean, DDD), servicios que se comunican con contratos (gRPC), seguridad en un solo lugar y despliegue blue/green (dos copias, una activa y otra de relevo).' },
+  { title: 'Análisis', text: 'Primero se escribe qué hay que hacer y cómo, después el código: requisitos, especificación y plan, con cada requisito enlazado a su prueba (Spec-Driven Development).' },
+  { title: 'Agentes de IA', text: 'Agentes de IA que responden con sus fuentes (RAG: buscan en una base de conocimiento antes de responder) y equipos de agentes que ayudan a desarrollar software.' },
 ];
+
+// MCP status of the AI card (docs/evidence.md: servidor MCP en rama dev, cliente MCP apagado por defecto).
+export const aiStatus = 'Conexión con otras herramientas (MCP): en desarrollo.';
 
 // Solutions derived from the andeswareec repositories (private): capabilities only, no code or links.
 export const ai = [
   {
-    title: 'Marcos de trabajo para desarrollar con IA',
-    text: 'Kits multiagente de Spec-Driven Development para Claude Code: SPEC, PLAN, TASKS, implementación y validación, con roles separados.',
+    title: 'Un método para desarrollar software con IA',
+    text: 'Kits para Claude Code donde varios agentes de IA trabajan por pasos: especificación (SPEC), plan (PLAN), tareas (TASKS), código y validación, cada uno con su rol.',
     points: [
-      'Orquestador, implementador, explorador de solo lectura, revisor que nunca edita y QA bajo demanda.',
-      'Dos compuertas antes de escribir código: aprobar SPEC y PLAN, y autorizar la implementación.',
-      'Variantes para Java/Spring Boot, Rust y Python.',
+      'Cinco roles: orquestador (coordina), implementador (escribe), explorador (solo lee), revisor (revisa y nunca edita) y QA (cuando se pide).',
+      'No se escribe código hasta que una persona aprueba la especificación y el plan, y autoriza la implementación.',
+      'Versiones para Java/Spring Boot, Rust y Python.',
     ],
-    stack: ['Claude Code', 'Go', 'SDD'],
+    stack: ['Claude Code', 'Go'],
   },
   {
-    title: 'Generación de agentes',
-    text: 'Agentes que responden con fuentes y dicen cuando no saben, en dominios donde un error cuesta dinero.',
+    title: 'Agentes que citan sus fuentes',
+    text: 'Agentes que responden con fuentes y dicen «no sé» cuando no tienen respaldo, para temas donde un error cuesta dinero.',
     points: [
-      'Agente contable para Ecuador: RAG sobre una base de conocimiento verificada, con "NO VERIFICADO" cuando no hay respaldo.',
-      'Cálculos tributarios hechos por código, no por el modelo; corre con modelos locales o en la nube.',
+      'Agente contable para Ecuador: busca en una base de conocimiento verificada (RAG) y responde «NO VERIFICADO» si no encuentra respaldo.',
+      'Los cálculos tributarios los hace código, no el modelo de IA; funciona con modelos locales o en la nube.',
     ],
     stack: ['Python', 'FastAPI', 'pgvector', 'Ollama', 'Claude'],
   },
   {
-    title: 'Integración de IA en aplicaciones',
-    text: 'Con Spring AI: un asistente dentro de la app de facturación que entiende instrucciones en lenguaje natural, consulta datos y prepara comprobantes.',
+    title: 'IA dentro de una aplicación',
+    text: 'Un asistente dentro de la app de facturación: entiende instrucciones escritas con palabras comunes, consulta datos y prepara comprobantes (hecho con Spring AI).',
     points: [
-      'Actúa solo con los permisos de quien pregunta, nunca borra y toda modificación espera confirmación.',
-      'Auditoría sin el texto del usuario: solo su hash, y datos personales enmascarados ante el modelo.',
+      'Solo puede hacer lo que puede hacer la persona que le pregunta, nunca borra y cada cambio espera su confirmación.',
+      'El registro de auditoría guarda solo una huella (hash) de lo que escribió el usuario, no el texto, y los datos personales se ocultan antes de llegar al modelo.',
     ],
-    stack: ['Spring AI', 'Spring Boot', 'SSE', 'PostgreSQL'],
+    stack: ['Spring AI', 'Spring Boot', 'PostgreSQL'],
   },
   {
-    title: 'Servidores y clientes MCP',
-    text: 'Model Context Protocol para conectar agentes con conocimiento y herramientas propias, de forma controlada.',
+    title: 'Conectar agentes a datos y herramientas (MCP)',
+    text: 'MCP (Model Context Protocol) es un estándar para que un agente use conocimiento y herramientas propias, de forma controlada.',
     points: [
-      'Servidor MCP (Streamable HTTP) que expone la base de conocimiento contable y calculadoras, protegido con JWT de Keycloak.',
-      'Cliente MCP en el monolito con lista de herramientas permitidas, token de servicio y tolerancia a fallos: si el MCP cae, el agente sigue.',
+      'Servidor MCP, en desarrollo, que ofrece la base de conocimiento contable y calculadoras a los agentes, protegido con un token de acceso (JWT de Keycloak).',
+      'Cliente MCP dentro del sistema principal: solo usa las herramientas de una lista permitida, se identifica con un token de servicio y, si el servidor MCP cae, el agente sigue funcionando.',
     ],
-    stack: ['MCP', 'Python', 'Java MCP SDK', 'Keycloak'],
+    stack: ['MCP', 'Python', 'Java', 'Keycloak'],
   },
 ];
 
-export const solutions = [
+export interface Solution { id: string; status: string; title: string; problem: string; summary: string; built: string[]; stack: string[]; diagramAlt?: string }
+
+export const solutions: Solution[] = [
   {
     id: 'facturacion',
-    title: 'Facturación electrónica SRI',
-    problem: 'Emitir comprobantes electrónicos válidos ante el SRI y controlar ventas, inventario y cobros en un solo sistema.',
+    status: 'En pruebas: la emisión es contra el ambiente de pruebas del SRI.',
+    title: 'Facturación y firma electrónica',
+    problem: 'Emitir facturas y otros comprobantes electrónicos según las reglas de la autoridad tributaria (por ejemplo, el SRI en Ecuador) y controlar ventas, inventario y cobros en un solo sistema. Además, firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
+    summary: 'Emite comprobantes electrónicos (por ejemplo, SRI Ecuador), controla ventas, inventario y cobros, y firma PDF con certificados reconocidos.',
     built: [
-      'Monolito modular Spring Boot: facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
-      'Motor tributario, licenciamiento por plan y multiempresa con un esquema PostgreSQL por módulo.',
-      'Back-office Angular y Factuware: app Kotlin Multiplatform que firma (XAdES-BES) y envía los comprobantes al SRI desde el propio dispositivo, sin servidor.',
-    ],
-    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Kotlin Multiplatform', 'Keycloak'],
-  },
-  {
-    id: 'firma',
-    title: 'Firma electrónica de documentos',
-    problem: 'Firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
-    built: [
-      'Librería Kotlin Multiplatform propia: PKCS#12, X.509, CMS/PKCS#7 y sellado de tiempo RFC 3161, sin dependencias externas.',
-      'Firmaware: app Kotlin Multiplatform para Android y escritorio (iOS en preparación) con biblioteca cifrada, escaneo, tokens PKCS#11 y firma manuscrita.',
+      'Un solo sistema ordenado por módulos (monolito modular, Spring Boot): facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
+      'Módulo de impuestos, licencias según el plan y varias empresas en el mismo sistema, con los datos de cada módulo separados en PostgreSQL.',
+      'Panel de administración en Angular y Factuware, una app (Kotlin Multiplatform) que firma los comprobantes con certificado digital (XAdES-BES) y los envía al SRI desde el propio dispositivo, sin servidor.',
+      'Librería propia (Kotlin Multiplatform) que lee certificados digitales, firma y agrega un sello de tiempo que prueba cuándo se firmó, sin dependencias externas. Estándares: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
+      'Firmaware, app para Android y escritorio (iOS en preparación): biblioteca cifrada, escaneo de documentos, tokens de firma (PKCS#11) y firma manuscrita.',
       'Validación de firmas en web y móvil.',
+      'Firmaware: Android y escritorio; iOS en preparación.',
     ],
-    stack: ['Kotlin Multiplatform', 'Compose', 'Flutter', 'PKI'],
+    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Kotlin', 'Keycloak'],
+    diagramAlt: 'Facturación: el panel Angular llama al monolito Spring Boot, que guarda en PostgreSQL con un esquema por módulo. El monolito emite comprobantes al SRI (en pruebas). Aparte, la app Factuware firma con XAdES-BES y envía al SRI desde el dispositivo, sin servidor propio.',
   },
   {
     id: 'saas',
-    title: 'SaaS para negocios de servicios',
-    problem: 'Salones, barberías y spas que llevan agenda, clientes y caja en cuadernos o chats.',
+    status: 'Demostración con datos de prueba.',
+    title: 'Aplicación web para negocios de servicios',
+    problem: 'Negocios como salones, barberías y spas que llevan agenda, clientes y caja en cuadernos o chats.',
+    summary: 'Agenda, clientes y caja para salones, barberías y spas, en lugar de cuadernos o chats.',
     built: [
       'Salonware: agenda por profesional y sucursal, historial de clientes y caja con apertura, cobro y cierre.',
       'Roles (titular, administrador, recepción, profesional), invitación por enlace y planes Básico, Profesional y Cadena.',
@@ -99,91 +102,85 @@ export const solutions = [
     stack: ['Rust', 'React', 'Inertia', 'Keycloak'],
   },
   {
-    id: 'ia',
-    title: 'IA aplicada con respuestas verificables',
-    problem: 'Usar IA en dominios donde una respuesta inventada cuesta dinero, como la contabilidad y los tributos.',
-    built: [
-      'Agente contable para Ecuador: RAG sobre una base de conocimiento verificada, con fuentes y "NO VERIFICADO" cuando no hay respaldo.',
-      'Cálculos de facturas, retenciones y renta hechos por código, no por el modelo; funciona con modelos locales o en la nube.',
-    ],
-    stack: ['Python', 'FastAPI', 'pgvector', 'Claude', 'Ollama'],
-  },
-  {
     id: 'arquitectura',
+    status: 'Probado en local; aún sin despliegue en producción.',
     title: 'Arquitectura, modernización y DevOps',
-    problem: 'Sistemas que crecieron sin orden: microservicios difíciles de operar o monolitos imposibles de cambiar.',
+    problem: 'Sistemas que crecieron sin orden: demasiados servicios pequeños difíciles de operar, o un sistema único tan enredado que nadie se atreve a cambiarlo.',
+    summary: 'Ordena sistemas que crecieron sin orden: muchos servicios pequeños o un sistema único enredado.',
     built: [
-      'Consolidación de servicios Spring Boot en un monolito modular de 21 módulos, cada uno separable de nuevo como servicio.',
-      'Contratos gRPC y librerías compartidas publicadas, gateway y seguridad centralizada.',
-      'Despliegue blue/green con rollback, workflows CI/CD reutilizables y pruebas e2e.',
+      'Varios servicios Spring Boot reunidos en un solo sistema de 21 módulos; cada módulo se puede volver a separar como servicio.',
+      'Los servicios se comunican con contratos definidos (gRPC), con librerías compartidas publicadas, una entrada única (gateway) y seguridad centralizada.',
+      'Despliegue blue/green (dos copias, una activa y otra de relevo) con vuelta atrás (rollback), flujos de CI/CD reutilizables y pruebas de punta a punta.',
     ],
     stack: ['Spring Cloud', 'gRPC', 'Docker', 'GitHub Actions', 'nginx'],
+    diagramAlt: 'Arquitectura: una entrada única (gateway) lleva a tres servicios Spring Boot (A, B y C) que se comunican entre sí por gRPC, y a una seguridad centralizada. Aparte, el despliegue: nginx delante de dos copias, blue y green (servicios systemd), con rollback de green a blue. Sin conexión con lo anterior, CI/CD con GitHub Actions genera un jar y una imagen Docker.',
   },
 ];
 
-// Store-style banners in src/assets/apps/<id>/ (feature.png + shot-N.png), generated from real captures of each app.
-// Brand names and colors from Simple Icons 16.41.0 (icons in src/assets/icons/<slug>.svg).
-export const brands: Record<string, { name: string; hex: string }> = {
-  rust: { name: 'Rust', hex: '#000000' },
-  postgresql: { name: 'PostgreSQL', hex: '#4169E1' },
-  redis: { name: 'Redis', hex: '#FF4438' },
-  react: { name: 'React', hex: '#61DAFB' },
-  inertia: { name: 'Inertia', hex: '#9553E9' },
-  typescript: { name: 'TypeScript', hex: '#3178C6' },
-  tailwindcss: { name: 'Tailwind CSS', hex: '#06B6D4' },
-  vite: { name: 'Vite', hex: '#9135FF' },
-  keycloak: { name: 'Keycloak', hex: '#4D4D4D' },
-  kotlin: { name: 'Kotlin', hex: '#7F52FF' },
-  jetpackcompose: { name: 'Compose Multiplatform', hex: '#4285F4' },
-  android: { name: 'Android', hex: '#3DDC84' },
-  firebase: { name: 'Firebase', hex: '#DD2C00' },
-  sqlite: { name: 'SQLite', hex: '#003B57' },
-  ktor: { name: 'Ktor', hex: '#087CFA' },
-  flutter: { name: 'Flutter', hex: '#02569B' },
-  dart: { name: 'Dart', hex: '#0175C2' },
-};
-
+// Store-style banners in src/assets/apps/<id>/ (shot-N.png), generated from real captures of each app.
 export const apps = [
   {
     id: 'salonware',
     name: 'Salonware',
-    platforms: 'Web, adaptada a móvil',
-    tagline: 'Agenda, clientes y caja para salones de belleza, barberías y spas.',
-    // Verified in salonware/Cargo.toml (laravel-rust, postgres, redis), package.json and the Keycloak realm "salon".
-    stack: ['rust', 'postgresql', 'redis', 'react', 'inertia', 'typescript', 'tailwindcss', 'vite', 'keycloak'],
     shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
   },
 ];
 
 export const stack: Record<string, string[]> = {
-  Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'Spring AI', 'FastAPI', 'Keycloak', 'Node.js', 'PHP', 'gRPC', 'Apache Kafka', 'Gradle'],
+  Backend: ['Java', 'Kotlin', 'Rust', 'Python', 'Spring Boot', 'Spring Security', 'Spring AI', 'FastAPI', 'Keycloak', 'Node.js', 'gRPC', 'Gradle', 'PHP', 'Laravel', 'Apache Kafka'],
   'Frontend y móvil': ['TypeScript', 'JavaScript', 'Angular', 'React', 'Astro', 'Flutter', 'Dart', 'Kotlin Multiplatform'],
-  'Bases de datos': ['PostgreSQL', 'pgvector', 'MySQL', 'MongoDB', 'Redis'],
-  'Cloud y DevOps': ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'TeamCity'],
+  'Bases de datos': ['PostgreSQL', 'pgvector', 'Redis', 'MySQL', 'MongoDB'],
+  'Cloud y DevOps': ['Docker', 'GitHub Actions', 'AWS', 'Kubernetes', 'Jenkins', 'TeamCity'],
 };
+
+// Ways to work with me. `kind` picks the action in Engage.astro: project/team = mailto with subject, job = LinkedIn. Offer wording, not a track-record claim.
+// TODO(needs data): CV PDF link for the job card; nothing is rendered until it exists.
+export const engage = [
+  {
+    kind: 'project' as const,
+    title: 'Proyecto',
+    who: 'Para quien necesita construir un sistema nuevo o ampliar uno existente.',
+    get: 'Obtienes un MVP, un backend, un sistema de facturación electrónica o IA dentro de tu aplicación.',
+    cta: 'Cuéntame tu proyecto',
+  },
+  {
+    kind: 'team' as const,
+    title: 'Refuerzo de equipo y liderazgo técnico',
+    who: 'Para equipos que necesitan a alguien con experiencia en arquitectura durante un periodo.',
+    get: 'Un arquitecto senior se suma a tu equipo: define la estructura, revisa decisiones y acompaña al equipo.',
+    cta: 'Hablemos del equipo',
+  },
+  {
+    kind: 'job' as const,
+    title: 'Empleo',
+    who: 'Para quien busca incorporar un rol de arquitectura backend o liderazgo técnico.',
+    get: 'Perfil y trayectoria en LinkedIn.',
+    cta: 'Ver LinkedIn',
+  },
+];
 
 export const projects = [
   {
     name: 'spring-sdd-kit',
-    description: 'Kit multiagente de Spec-Driven Development para Claude Code, Java/Spring Boot primero.',
+    description: 'Kit para que varios agentes de IA desarrollen con Claude Code siguiendo un método por pasos (Spec-Driven Development). Primero para Java/Spring Boot.',
     tags: ['Go', 'Claude Code', 'SDD'],
     url: 'https://github.com/RKOrtega94/spring-sdd-kit',
   },
   {
     name: 'rust-sdd-kit',
-    description: 'Kit multiagente de Spec-Driven Development para Claude Code, Rust primero.',
+    description: 'Kit para que varios agentes de IA desarrollen con Claude Code siguiendo un método por pasos (Spec-Driven Development). Primero para Rust.',
     tags: ['Rust', 'Claude Code', 'SDD'],
     url: 'https://github.com/RKOrtega94/rust-sdd-kit',
   },
   {
     name: 'py-sdd-starter-kit',
-    description: 'Starter kit de Python con arquitectura hexagonal y SDD para desarrollo asistido por IA.',
+    description: 'Plantilla de inicio en Python con arquitectura hexagonal (el negocio separado de la tecnología) y SDD, para desarrollar con ayuda de IA.',
     tags: ['Python', 'Hexagonal', 'SDD'],
     url: 'https://github.com/RKOrtega94/py-sdd-starter-kit',
   },
   {
     name: 'authorization-service',
-    description: 'Servicio de autorización con Spring Authorization Server.',
+    description: 'Servicio de autorización (quién puede acceder a qué) construido con Spring Authorization Server.',
     tags: ['Kotlin', 'Spring Security', 'OAuth2'],
     url: 'https://github.com/RKOrtega94/authorization-service',
   },

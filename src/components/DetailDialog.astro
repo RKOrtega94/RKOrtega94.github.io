@@ -1,0 +1,73 @@
+---
+import { getLang, ui } from '../i18n/ui';
+
+interface Props { id: string; title: string; status?: string; items: string[] }
+const { id, title, status, items } = Astro.props;
+const t = ui[getLang(Astro.currentLocale)];
+---
+
+<dialog class="modal" id={id} aria-labelledby={`${id}-title`} closedby="any">
+  <div class="body">
+    <header>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <button type="button" class="close" data-close>{t.close}</button>
+    </header>
+    {status && <p class="mono status">{status}</p>}
+    <slot />
+    <ul class="built">{items.map((b) => <li>{b}</li>)}</ul>
+  </div>
+</dialog>
+
+<style>
+  /* Dialog padding is 0 so a click whose target is the <dialog> itself can only be the backdrop. */
+  dialog.modal {
+    padding: 0; margin: auto; width: min(48rem, calc(100vw - 1rem)); max-width: none;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
+    opacity: 0; transform: translateY(1rem) scale(.98);
+    transition: opacity .25s ease, transform .25s ease, overlay .25s allow-discrete, display .25s allow-discrete;
+  }
+  dialog.modal[open] { opacity: 1; transform: none; }
+  @starting-style { dialog.modal[open] { opacity: 0; transform: translateY(1rem) scale(.98); } }
+  dialog.modal::backdrop {
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    backdrop-filter: blur(6px) saturate(140%);
+    opacity: 0;
+    transition: opacity .25s ease, overlay .25s allow-discrete, display .25s allow-discrete;
+  }
+  dialog.modal[open]::backdrop { opacity: 1; }
+  @starting-style { dialog.modal[open]::backdrop { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.modal, dialog.modal::backdrop { transition: none; transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    dialog.modal::backdrop { background: var(--bg); backdrop-filter: none; }
+  }
+  .body { max-height: 85dvh; overflow-y: auto; padding: 1.5rem; }
+  @media (max-width: 40rem) { dialog.modal { max-height: none; } .body { max-height: calc(100dvh - 1rem); padding: 1rem; } }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+  h2 { font-size: 1.375rem; margin: 0; }
+  .close { flex: none; min-height: 2.75rem; padding: 0 1rem; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; cursor: pointer; }
+  .close:hover { border-color: var(--primary); color: var(--primary); }
+  .status { color: var(--muted); font-size: .8125rem; margin: 0 0 1rem; }
+  .built { color: var(--muted); margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+  .built li::marker { color: var(--muted); }
+  .body :global(.dlg-visual) { margin: 0 0 .5rem; min-width: 0; }
+  .body :global(.dlg-visual img) { display: block; width: 100%; height: auto; }
+  .body :global(.dlg-scroll) { overflow-x: auto; }
+  @media (max-width: 47.99rem) { .body :global(.dlg-visual img) { min-width: 37.5rem; } }
+</style>
+
+<style is:global>
+  html:has(dialog[open]) { overflow: hidden; }
+</style>
+
+<script>
+  // One delegated listener: opener button -> showModal(); close button or backdrop click (target is the dialog itself) -> close().
+  document.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    const opener = el.closest<HTMLElement>('[data-open]');
+    if (opener) { (document.getElementById(opener.getAttribute('aria-controls')!) as HTMLDialogElement | null)?.showModal(); return; }
+    if (el instanceof HTMLDialogElement) el.close();
+    else el.closest('[data-close]')?.closest('dialog')?.close();
+  });
+</script>

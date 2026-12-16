@@ -2,13 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
-import Services from './Services.astro';
-import Ai from './Ai.astro';
+import Engage from './Engage.astro';
 import Solutions from './Solutions.astro';
-import Apps from './Apps.astro';
 import Stack from './Stack.astro';
-import Projects from './Projects.astro';
-import Experience from './Experience.astro';
 import Contact from './Contact.astro';
 import { content, getLang } from '../i18n/ui';
 
@@ -19,13 +15,9 @@ const { profile } = content[getLang(Astro.currentLocale)];
   <Header />
   <main id="main">
     <Hero />
-    <Services />
-    <Ai />
+    <Engage />
     <Solutions />
-    <Apps />
     <Stack />
-    <Projects />
-    <Experience />
     <Contact />
   </main>
   <footer class="wrap mono site-footer">© {new Date().getFullYear()} {profile.name}</footer>

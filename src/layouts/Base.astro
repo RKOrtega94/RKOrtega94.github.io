@@ -72,6 +72,8 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
+    <div class="top-sentinel" aria-hidden="true"></div>
     <slot />
+    <div class="bottom-sentinel" aria-hidden="true"></div>
   </body>
 </html>

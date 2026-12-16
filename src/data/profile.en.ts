@@ -5,111 +5,104 @@ export const profile = {
   ...es.profile,
   role: 'Software architect · Full Stack',
   summary:
-    '5+ years taking distributed systems built with Java and Spring Boot from "it works" to "it can be maintained": microservices, events with Kafka, DDD, CQRS and automated deployments. Now I also build with AI, but with a method: the spec first, then the code.',
+    '5+ years turning systems that grew without a plan into ones that are easy to maintain and change. I work with Java, Spring Boot and microservices, with automated deployments. I integrate AI into your company securely and transparently.',
 };
 
 export const services = [
-  { title: 'Service migration', text: 'From microservices to a modular monolith or the other way around, module by module, without rewriting the business.' },
-  { title: 'Web development', text: 'Apps and sites with Angular, React and Astro, accessible and tested end to end.' },
-  { title: 'Mobile development', text: 'Native apps with Kotlin Multiplatform and Compose, such as Factuware and Firmaware, for Android and desktop (iOS in progress). Cross-platform with Flutter too.' },
-  { title: 'Software architecture', text: 'Modular monoliths, Clean/DDD, gRPC contracts, centralized security and blue/green deployment.' },
-  { title: 'Systems analysis', text: 'Requirements, specification and plan before the code (Spec-Driven Development), traceable down to the tests.' },
-  { title: 'AI agent implementation', text: 'Agents with RAG and verifiable answers, and multi-agent workflows for development teams.' },
+  { title: 'Migration', text: 'I move a system from many small services to a single one organized in modules, or the other way around, step by step and without rewriting the business rules.' },
+  { title: 'Web', text: 'Websites and web apps with Angular, React and Astro, accessible and tested from start to finish.' },
+  { title: 'Mobile', text: 'Native apps for Android and desktop with Kotlin Multiplatform and Compose, such as Factuware and Firmaware (iOS in progress). Also apps for several platforms with Flutter.' },
+  { title: 'Architecture', text: 'How to organize a system so it can grow without turning into a problem: clear modules (Clean, DDD), services that talk through contracts (gRPC), security in one place and blue/green deployment (two copies, one live and one standby).' },
+  { title: 'Analysis', text: 'First write down what to build and how, then the code: requirements, spec and plan, with each requirement linked to its test (Spec-Driven Development).' },
+  { title: 'AI agents', text: 'AI agents that answer with their sources (RAG: they look things up in a knowledge base before answering) and teams of agents that help build software.' },
 ];
+
+export const aiStatus = 'Connection to other tools (MCP): in development.';
 
 export const ai = [
   {
-    title: 'Frameworks for building with AI',
-    text: 'Multi-agent Spec-Driven Development kits for Claude Code: SPEC, PLAN, TASKS, implementation and validation, with separate roles.',
+    title: 'A method for building software with AI',
+    text: 'Kits for Claude Code where several AI agents work in steps: spec (SPEC), plan (PLAN), tasks (TASKS), code and validation, each with its own role.',
     points: [
-      'Orchestrator, implementer, read-only explorer, a reviewer that never edits, and QA on demand.',
-      'Two gates before any code is written: approve SPEC and PLAN, then authorize the implementation.',
-      'Variants for Java/Spring Boot, Rust and Python.',
+      'Five roles: orchestrator (coordinates), implementer (writes), explorer (read-only), reviewer (reviews, never edits) and QA (on demand).',
+      'No code is written until a person approves the spec and plan and authorizes the implementation.',
+      'Versions for Java/Spring Boot, Rust and Python.',
     ],
     stack: es.ai[0].stack,
   },
   {
-    title: 'Building agents',
-    text: 'Agents that answer with sources and say when they do not know, in domains where a mistake costs money.',
+    title: 'Agents that cite their sources',
+    text: 'Agents that answer with sources and say "I don\'t know" when they have no backing, for topics where a mistake costs money.',
     points: [
-      'Accounting agent for Ecuador: RAG over a verified knowledge base, marking "NOT VERIFIED" when there is no backing.',
-      'Tax calculations done by code, not by the model; runs on local or cloud models.',
+      'Accounting agent for Ecuador: it searches a verified knowledge base (RAG) and answers "NOT VERIFIED" when it finds no backing.',
+      'Tax calculations are done by code, not by the AI model; works with local or cloud AI models.',
     ],
     stack: es.ai[1].stack,
   },
   {
-    title: 'AI inside applications',
-    text: 'With Spring AI: an assistant inside the invoicing app that understands natural-language instructions, queries data and drafts documents.',
+    title: 'AI inside an application',
+    text: 'An assistant inside the invoicing app: it understands plain-language instructions, looks up data and drafts documents (built with Spring AI).',
     points: [
-      'Acts only with the permissions of whoever asks, never deletes, and every change waits for confirmation.',
-      'Auditing without the user text: only its hash, and personal data masked before it reaches the model.',
+      'It can only do what the person asking is allowed to do, it never deletes, and every change waits for confirmation.',
+      'The audit log keeps only a fingerprint (hash) of what the user typed, not the text, and personal data is masked before it reaches the model.',
     ],
     stack: es.ai[2].stack,
   },
   {
-    title: 'MCP servers and clients',
-    text: 'Model Context Protocol to connect agents to your own knowledge and tools, under control.',
+    title: 'Connecting agents to data and tools (MCP)',
+    text: 'MCP (Model Context Protocol) is a standard that lets an agent use your own knowledge and tools in a controlled way.',
     points: [
-      'MCP server (Streamable HTTP) exposing the accounting knowledge base and calculators, protected with Keycloak JWT.',
-      'MCP client in the monolith with an allowlist of tools, a service token and fault tolerance: if the MCP goes down, the agent keeps working.',
+      'MCP server, in development, that offers the accounting knowledge base and calculators to agents, protected with an access token (Keycloak JWT).',
+      'MCP client inside the main system: it only uses tools from an allowed list, identifies itself with a service token and, if the MCP server goes down, the agent keeps working.',
     ],
     stack: es.ai[3].stack,
   },
 ];
 
-const solutionText: Record<string, { title: string; problem: string; built: string[] }> = {
+const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'problem' | 'summary' | 'built' | 'diagramAlt'>> = {
   facturacion: {
-    title: 'SRI electronic invoicing',
-    problem: 'Issue electronic documents valid for Ecuador\'s tax authority (SRI) and manage sales, inventory and payments in one system.',
+    status: 'In testing: issuing runs against the SRI test environment.',
+    title: 'Electronic invoicing and signing',
+    problem: 'Issue electronic invoices following a tax authority\'s rules (for example, the SRI in Ecuador) and manage sales, inventory and payments in one system. Also sign and validate PDFs with recognized certificates without sending the documents to third parties.',
+    summary: 'Issues electronic receipts (for example, Ecuador\'s SRI), manages sales, inventory and payments, and signs PDFs with recognized certificates.',
     built: [
-      'Spring Boot modular monolith: invoicing, catalog, inventory, warehouses, orders, payments and notifications.',
-      'Tax engine, plan-based licensing and multi-company with one PostgreSQL schema per module.',
-      'Angular back office and Factuware: a Kotlin Multiplatform app that signs (XAdES-BES) and sends documents to the SRI from the device itself, with no server.',
-    ],
-  },
-  firma: {
-    title: 'Electronic document signing',
-    problem: 'Sign and validate PDFs with recognized certificates without sending the documents to third parties.',
-    built: [
-      'In-house Kotlin Multiplatform library: PKCS#12, X.509, CMS/PKCS#7 and RFC 3161 timestamping, with no external dependencies.',
-      'Firmaware: a Kotlin Multiplatform app for Android and desktop (iOS in progress) with an encrypted library, scanning, PKCS#11 tokens and handwritten signatures.',
+      'One system organized in modules (modular monolith, Spring Boot): invoicing, catalog, inventory, warehouses, orders, payments and notifications.',
+      'Tax module, plan-based licensing and several companies in the same system, with each module\'s data kept separate in PostgreSQL.',
+      'Angular admin panel and Factuware, an app (Kotlin Multiplatform) that signs documents with a digital certificate (XAdES-BES) and sends them to the SRI from the device itself, with no server.',
+      'In-house library (Kotlin Multiplatform) that reads digital certificates, signs, and adds a timestamp proving when the signing happened, with no external dependencies. Standards: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
+      'Firmaware, an app for Android and desktop (iOS in progress): encrypted library, document scanning, signing tokens (PKCS#11) and handwritten signatures.',
       'Signature validation on web and mobile.',
+      'Firmaware: Android and desktop; iOS in progress.',
     ],
+    diagramAlt: 'Invoicing: the Angular panel calls the Spring Boot monolith, which stores in PostgreSQL with one schema per module. The monolith issues receipts to the SRI (in testing). Separately, the Factuware app signs with XAdES-BES and sends to the SRI from the device, with no server of its own.',
   },
   saas: {
-    title: 'SaaS for service businesses',
-    problem: 'Salons, barbershops and spas that keep their schedule, clients and cash in notebooks or chats.',
+    status: 'Demo with sample data.',
+    title: 'Web app for service businesses',
+    problem: 'Businesses such as salons, barbershops and spas that keep their schedule, clients and cash in notebooks or chats.',
+    summary: 'Schedule, clients and cash register for salons, barbershops and spas, instead of notebooks or chats.',
     built: [
       'Salonware: schedule per professional and branch, client history, and a cash register with opening, payments and closing.',
       'Roles (owner, admin, front desk, professional), invitation by link, and Basic, Professional and Chain plans.',
     ],
   },
-  ia: {
-    title: 'Applied AI with verifiable answers',
-    problem: 'Using AI in domains where a made-up answer costs money, such as accounting and taxes.',
-    built: [
-      'Accounting agent for Ecuador: RAG over a verified knowledge base, with sources and "NOT VERIFIED" when there is no backing.',
-      'Invoice, withholding and income tax calculations done by code, not by the model; works with local or cloud models.',
-    ],
-  },
   arquitectura: {
+    status: 'Tested locally; not yet deployed to production.',
     title: 'Architecture, modernization and DevOps',
-    problem: 'Systems that grew without order: microservices that are hard to operate or monoliths impossible to change.',
+    problem: 'Systems that grew without order: too many small services that are hard to run, or a single system so tangled nobody dares change it.',
+    summary: 'Brings order to systems that grew without it: many small services or one tangled system.',
     built: [
-      'Consolidation of Spring Boot services into a 21-module modular monolith, each module separable again as a service.',
-      'gRPC contracts and published shared libraries, gateway and centralized security.',
-      'Blue/green deployment with rollback, reusable CI/CD workflows and e2e tests.',
+      'Several Spring Boot services merged into one system of 21 modules; each module can be split back out as a service.',
+      'Services talk through defined contracts (gRPC), with published shared libraries, a single entry point (gateway) and centralized security.',
+      'Blue/green deployment (two copies, one live and one standby) with rollback, reusable CI/CD workflows and end-to-end tests.',
     ],
+    diagramAlt: 'Architecture: a single entry point (gateway) leads to three Spring Boot services (A, B and C) that talk to each other over gRPC, and to centralized security. Separately, deployment: nginx in front of two copies, blue and green (systemd services), with rollback from green to blue. Not connected to the above, CI/CD with GitHub Actions builds a jar and a Docker image.',
   },
 };
 export const solutions = es.solutions.map((s) => ({ ...s, ...solutionText[s.id] }));
 
-export const brands = es.brands;
-
-const appText: Record<string, { platforms: string; tagline: string; shots: string[] }> = {
+const appText: Record<string, { shots: string[] }> = {
   salonware: {
-    platforms: 'Web, mobile-friendly',
-    tagline: 'Schedule, clients and cash register for beauty salons, barbershops and spas.',
     // The banner images themselves are in Spanish (real screenshots of the app).
     shots: ['Your day, per professional', 'Your salon at a glance', 'Cash register per branch', 'Clients with history', 'Team and hours'],
   },
@@ -123,11 +116,35 @@ export const stack: Record<string, string[]> = {
   'Cloud and DevOps': es.stack['Cloud y DevOps'],
 };
 
+export const engage = [
+  {
+    kind: es.engage[0].kind,
+    title: 'Project',
+    who: 'For anyone who needs to build a new system or extend an existing one.',
+    get: 'You get an MVP, a backend, an electronic invoicing system or AI inside your application.',
+    cta: 'Tell me about your project',
+  },
+  {
+    kind: es.engage[1].kind,
+    title: 'Team reinforcement and tech leadership',
+    who: 'For teams that need architecture experience for a period.',
+    get: 'A senior architect joins your team: sets the structure, reviews decisions and supports the team.',
+    cta: "Let's talk about your team",
+  },
+  {
+    kind: es.engage[2].kind,
+    title: 'Employment',
+    who: 'For anyone hiring for a backend architecture or tech lead role.',
+    get: 'Profile and background on LinkedIn.',
+    cta: 'View LinkedIn',
+  },
+];
+
 const projectText: Record<string, string> = {
-  'spring-sdd-kit': 'Multi-agent Spec-Driven Development kit for Claude Code, Java/Spring Boot first.',
-  'rust-sdd-kit': 'Multi-agent Spec-Driven Development kit for Claude Code, Rust first.',
-  'py-sdd-starter-kit': 'Python starter kit with hexagonal architecture and SDD for AI-assisted development.',
-  'authorization-service': 'Authorization service built on Spring Authorization Server.',
+  'spring-sdd-kit': 'Kit for several AI agents to build with Claude Code following a step-by-step method (Spec-Driven Development). Java/Spring Boot first.',
+  'rust-sdd-kit': 'Kit for several AI agents to build with Claude Code following a step-by-step method (Spec-Driven Development). Rust first.',
+  'py-sdd-starter-kit': 'Python starter template with hexagonal architecture (business logic kept apart from technology) and SDD, for AI-assisted development.',
+  'authorization-service': 'Authorization service (who can access what) built on Spring Authorization Server.',
 };
 export const projects = es.projects.map((p) => ({ ...p, description: projectText[p.name] }));
 
