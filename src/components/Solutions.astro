@@ -38,11 +38,6 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
               {app && (
                 <div class="visual">
                   <Image class="feature" src={img(app.id, 'feature')} alt={app.featureAlt} widths={[512, 1024]} sizes="(min-width: 64rem) 50vw, 100vw" />
-                  <ul class="strip" tabindex="0" aria-label={t.appShots(app.name)}>
-                    {app.shots.map((caption, n) => (
-                      <li><Image src={img(app.id, `shot-${n + 1}`)} alt={`${app.name}: ${caption}`} width={180} densities={[1, 2]} /></li>
-                    ))}
-                  </ul>
                 </div>
               )}
               {dia && (
@@ -125,7 +120,7 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
   .open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .go { position: absolute; top: .9rem; right: 1rem; color: var(--muted); transition: color .2s; }
   .item:hover .go, .item:has(.open:focus-visible) .go { color: var(--primary); }
-  .scroll[tabindex], .strip { position: relative; z-index: 1; }
+  .scroll[tabindex] { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .item { transition: none; } .item:hover, .item:has(.open:focus-visible) { transform: none; } }
   h3 { font-size: 1.25rem; margin: 0 0 .25rem; padding-right: 1.5rem; }
   .problem { color: var(--text); margin: 0 0 .5rem; max-width: 46rem; }
