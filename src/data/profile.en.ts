@@ -31,7 +31,7 @@ export const ai = [
     stack: es.ai[0].stack,
   },
   {
-    title: 'Agents that cite their sources',
+    title: 'Accounting agent',
     text: 'Agents that answer with sources and say "I don\'t know" when they have no backing, for topics where a mistake costs money.',
     points: [
       'Accounting agent for Ecuador: it searches a verified knowledge base (RAG) and answers "NOT VERIFIED" when it finds no backing.',

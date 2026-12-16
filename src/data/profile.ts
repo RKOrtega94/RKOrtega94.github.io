@@ -40,7 +40,7 @@ export const ai = [
     stack: ['Claude Code', 'Go'],
   },
   {
-    title: 'Agentes que citan sus fuentes',
+    title: 'Agente contable',
     text: 'Agentes que responden con fuentes y dicen «no sé» cuando no tienen respaldo, para temas donde un error cuesta dinero.',
     points: [
       'Agente contable para Ecuador: busca en una base de conocimiento verificada (RAG) y responde «NO VERIFICADO» si no encuentra respaldo.',
