@@ -1,6 +1,6 @@
 # SPEC: Contact form (ES/EN)
 
-**Status:** Draft <!-- Draft | In review | Approved -->
+**Status:** Approved 2026-12-15 (user, in chat); implementation authorized 2026-12-15
 
 Decisions below were made by the orchestrator and are recorded, not reopened. Web3Forms field names were checked on https://docs.web3forms.com/getting-started/api-reference (2026-12-15); items still unconfirmed are marked "to verify".
 
@@ -28,7 +28,7 @@ A visitor (recruiter, client) can write a message from the Contact section witho
 - **RF-10 Placement:** inside `Contact.astro`, between the lead and the existing links. No new section, no change to `Home.astro`.
 - **RF-11 i18n:** every label, button text, status message and the privacy line live in `src/i18n/ui.ts`, es and en, same keys.
 - **RF-12 Privacy line:** one short line near the button: the message is sent via Web3Forms.
-- **RF-13 Access key:** a single constant with a one-line comment (public by design). Until the owner supplies the key it is a placeholder.
+- **RF-13 Access key:** a single constant with a one-line comment (public by design). Until the owner supplies the key it is a placeholder, and while it is, Contact renders no `<form>`, privacy line or form script: it shows exactly the CTA, email and links (the WhatsApp button is unaffected). The form renders only when `ACCESS_KEY !== 'YOUR_ACCESS_KEY'`.
 - **RF-14 Style and a11y:** existing tokens of `src/styles/global.css` only, no new colors; 4px grid; control radius 8px; visible focus ring; usable at 375px.
 - **RF-15 No extras:** no new dependency; no new claim in `profile.ts` beyond the WhatsApp number (RF-16); `docs/evidence.md` changes only for the WhatsApp number (RF-20).
 - **RF-16 WhatsApp link:** a floating link to `https://wa.me/593983213769?text=<encoded>`. The number is one constant: `links.whatsapp` in `src/data/profile.ts` (next to the other links; digits only, no `+`; in both profile files). The prefilled text is in `ui.ts`, es: "Hola Robinson, vi tu portafolio y quiero conversar sobre…", en: "Hi Robinson, I saw your portfolio and would like to talk about…", encoded with `encodeURIComponent`.
@@ -43,6 +43,7 @@ A visitor (recruiter, client) can write a message from the Contact section witho
 - CAPTCHA (hCaptcha/Turnstile), Web3Forms paid features (attachments, webhook, CC).
 - Analytics, storing messages, autoresponder.
 - Changes to nav, hero, other sections.
+- Known gap: with JS off, a successful submit redirects to `/#contacto` (or `/en/#contacto`) with no confirmation message. Accepted.
 - WhatsApp: chat widgets, click-to-chat business API, tracking, FAB on non-home pages (none exist), per-section hiding.
 
 ## User flow
@@ -99,7 +100,7 @@ A visitor (recruiter, client) can write a message from the Contact section witho
 - **CA-10 · RF-10:** Given the built page, then the form sits after the lead and before the links in `#contacto`; mailto CTA and email still present; `Home.astro` has no diff.
 - **CA-11 · RF-11:** Given es and en builds, then every visible form string and status message appears in `ui.ts` for both languages with the same keys, and none is hardcoded in the component.
 - **CA-12 · RF-12:** Given the built page in both languages, then one privacy line names Web3Forms.
-- **CA-13 · RF-13:** Given the source, then the key appears once, as a constant with a one-line comment; while the placeholder remains, TASKS marks live submit as blocked.
+- **CA-13 · RF-13:** Given the source, then the key appears once, as a constant with a one-line comment; while the placeholder remains, TASKS marks live submit as blocked and the built es and en pages contain no `<form` and no `YOUR_ACCESS_KEY`; with a non-placeholder key the form renders.
 - **CA-14 · RF-14:** Given the page at 1280px and 375px with keyboard only, then the form has no overflow, every control and the button show the focus ring, and no color outside the tokens is added.
 - **CA-15 · RF-15:** Given `git diff`, then `package.json`, lockfile and `Home.astro` are unchanged; `profile*.ts` differ only by `links.whatsapp`; `evidence.md` differs only by RF-20; `npm run build` exits 0.
 - **CA-16 · RF-16:** Given the es and en builds, then one `a[href^="https://wa.me/593983213769?text="]` exists per page with the localized, encoded text; the number appears once in source (`links.whatsapp`).

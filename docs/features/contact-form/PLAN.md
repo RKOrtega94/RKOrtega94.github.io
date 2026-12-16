@@ -1,8 +1,8 @@
 # PLAN: Contact form (ES/EN)
 
 **Reference SPEC:** `docs/features/contact-form/SPEC.md`
-**Reviewed spec version:** Draft, 2026-12-15 (uncommitted)
-**Status:** Draft <!-- Draft | In review | Approved -->
+**Reviewed spec version:** Approved 2026-12-15
+**Status:** Approved 2026-12-15 (user, in chat); implementation authorized 2026-12-15
 
 ## Verified technical context
 
@@ -23,7 +23,7 @@ Web3Forms facts (docs.web3forms.com/getting-started/api-reference, verified 2026
 
 ## Proposed solution
 
-Plain `<form method="POST" action="https://api.web3forms.com/submit">` rendered by Astro at build: it works with no JS (RF-05). A bundled `<script>` in `Contact.astro` adds a `submit` listener: if the form is valid, disable the button, `fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })`, then write the result in the `aria-live` region. On `success` true: show success, `form.reset()`. Otherwise (`!ok`, `success` false, thrown): show error text plus the mailto link (RF-09), keep values, re-enable the button. Localized messages travel to the script as `data-*` attributes on the form (no strings in the script, RF-11). Honeypot: `<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">` inside a wrapper with `display:none` (removes from AT and tab order). No-JS redirect: hidden `redirect` built in the frontmatter as `new URL(lang === 'en' ? '/en/' : '/', Astro.site).href + '#contacto'` (host from `Astro.site`, `https://rkortega94.github.io`). The script binds on load (no `ClientRouter`/`ViewTransitions` in `src/`; verified by grep). Access key: one constant in the component frontmatter with a one-line comment; placeholder `YOUR_ACCESS_KEY` until supplied. Selectors in the script are scoped to the form element via a `data-contact-form` attribute.
+Plain `<form method="POST" action="https://api.web3forms.com/submit">` rendered by Astro at build: it works with no JS (RF-05). A bundled `<script>` in `Contact.astro` adds a `submit` listener: if the form is valid, disable the button, `fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })`, then write the result in the `aria-live` region. On `success` true: show success, `form.reset()`. Otherwise (`!ok`, `success` false, thrown): show error text plus the mailto link (RF-09), keep values, re-enable the button. Localized messages travel to the script as `data-*` attributes on the form (no strings in the script, RF-11). Honeypot: `<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">` inside a wrapper with `display:none` (removes from AT and tab order). No-JS redirect: hidden `redirect` built in the frontmatter as `new URL(lang === 'en' ? '/en/' : '/', Astro.site).href + '#contacto'` (host from `Astro.site`, `https://rkortega94.github.io`). The script binds on load (no `ClientRouter`/`ViewTransitions` in `src/`; verified by grep). Form guard: `showForm = ACCESS_KEY !== 'YOUR_ACCESS_KEY'`; the form (with its privacy line) renders only when true, so the placeholder build shows the pre-feature Contact. The fetch path builds `FormData`, deletes `redirect`, and uses `AbortSignal.timeout(15000)` (timeout handled by the catch). Access key: one constant in the component frontmatter with a one-line comment; placeholder `YOUR_ACCESS_KEY` until supplied. Selectors in the script are scoped to the form element via a `data-contact-form` attribute.
 
 Layout: a single-column grid, 4px multiples for gaps, controls with `border: 1px solid var(--line)`, `background: var(--surface)`, `border-radius: 8px`, `min-height: 44px`, textarea min 6 rows. Focus uses the global `:focus-visible` rule (no override that removes it). Button reuses the `.cta` look. Error text uses `--text`/`--muted` (no new color; contrast on `--surface` checked against `docs/design/palette.md`).
 
