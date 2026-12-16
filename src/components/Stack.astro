@@ -6,10 +6,12 @@ const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const { stack } = content[lang];
 
+// Wide marks (viewBox cropped to the artwork) get more width so they read at the same weight as square ones.
+const widths: Record<string, number> = { AWS: 24, gRPC: 28 };
 // Each copy must be wider than the row, or the loop shows a gap: short groups are repeated inside the copy.
 const MIN_ITEMS = 14;
 const groups = Object.entries(stack).map(([group, names]) => {
-  const items = names.map((name) => ({ name, Svg: icon(name) }));
+  const items = names.map((name) => ({ name, Svg: icon(name), width: widths[name] ?? 16 }));
   const reps = Math.ceil(MIN_ITEMS / items.length);
   return { group, count: items.length, items: Array.from({ length: reps }, () => items).flat() };
 });
@@ -27,10 +29,10 @@ const groups = Object.entries(stack).map(([group, names]) => {
               {/* second copy makes the loop seamless; hidden from assistive tech */}
               {[0, 1].map((copy) => (
                 <ul aria-hidden={copy === 1 ? 'true' : undefined}>
-                  {items.map(({ name, Svg }, i) => (
+                  {items.map(({ name, Svg, width }, i) => (
                     <li aria-hidden={copy === 0 && i >= count ? 'true' : undefined}>
                       {Svg
-                        ? <Svg width={name === 'gRPC' ? 28 : 16} height={16} fill="currentColor" aria-hidden="true" />
+                        ? <Svg width={width} height={16} fill="currentColor" aria-hidden="true" />
                         : <span class="mono glyph" aria-hidden="true">{name.slice(0, 2)}</span>}
                       {name}
                     </li>

@@ -98,6 +98,15 @@ const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'probl
     ],
     diagramAlt: 'Architecture: a single entry point (gateway) leads to three Spring Boot services (A, B and C) that talk to each other over gRPC, and to centralized security. Separately, deployment: nginx in front of two copies, blue and green (systemd services), with rollback from green to blue. Not connected to the above, CI/CD with GitHub Actions builds a jar and a Docker image.',
   },
+  portafolio: {
+    title: 'This portfolio',
+    problem: 'Showing the work with verifiable claims, no made-up metrics or status.',
+    built: [
+      'Static site in Astro 7 in Spanish and English, with browser language detection and a per-language sitemap.',
+      'Every claim has its source recorded in an evidence document; no source, no claim.',
+      'Automatic deployment to GitHub Pages with GitHub Actions on every push to main.',
+    ],
+  },
 };
 export const solutions = es.solutions.map((s) => ({ ...s, ...solutionText[s.id] }));
 

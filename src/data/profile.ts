@@ -115,6 +115,17 @@ export const solutions: Solution[] = [
     stack: ['Spring Cloud', 'gRPC', 'Docker', 'GitHub Actions', 'nginx'],
     diagramAlt: 'Arquitectura: una entrada única (gateway) lleva a tres servicios Spring Boot (A, B y C) que se comunican entre sí por gRPC, y a una seguridad centralizada. Aparte, el despliegue: nginx delante de dos copias, blue y green (servicios systemd), con rollback de green a blue. Sin conexión con lo anterior, CI/CD con GitHub Actions genera un jar y una imagen Docker.',
   },
+  {
+    id: 'portafolio',
+    title: 'Este portafolio',
+    problem: 'Mostrar el trabajo con afirmaciones comprobables, sin métricas ni estados inventados.',
+    built: [
+      'Sitio estático en Astro 7 en español e inglés, con detección del idioma del navegador y sitemap por idioma.',
+      'Cada afirmación tiene su fuente registrada en un documento de evidencia; sin fuente, no se publica.',
+      'Despliegue automático a GitHub Pages con GitHub Actions en cada push a main.',
+    ],
+    stack: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
+  },
 ];
 
 // Store-style banners in src/assets/apps/<id>/ (shot-N.png), generated from real captures of each app.

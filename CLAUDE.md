@@ -1,30 +1,38 @@
 # CLAUDE.md
 
-`rkortega_dev`: personal portfolio. Astro 7 (`astro ^7.5.1`, minimal template), npm, integration: `@astrojs/sitemap` (i18n es-EC/en-US, `astro.config.mjs:16`). Node `>=22.23.4` (`package.json` engines). Read `AGENTS.md` (Astro's own guide links).
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+`rkortega_dev`: personal portfolio, static site on GitHub Pages (`https://rkortega94.github.io`). Astro 7 (`astro ^7.5.1`), npm, Node `>=22.23.4`, TypeScript strict. Integrations: `@astrojs/sitemap` (per-locale) and the Astro Fonts API (IBM Plex Sans/Mono via fontsource, in `astro.config.mjs`). Read `AGENTS.md` (Astro's own guide links). `README.md` is the project overview (stack, structure, commands); keep it in sync with this file.
 
 ## Commands
 ```bash
 npm run dev      # dev server (agents: `npx astro dev --background`, then `astro dev stop|status|logs`)
-npm run build    # static build to dist/ (only check available: no test runner yet)
+npm run build    # static build to dist/ (only check available: no test runner, no `@astrojs/check`)
 npm run preview
 npm run diagrams # regenerates src/assets/diagrams/<id>.<lang>.png (work-card diagrams); needs Graphviz `dot` + venv scripts/diagrams/.venv (requirements.txt)
 ```
 Diagram PNGs are generated: edit scripts/diagrams/generate.py and re-run, never the PNGs. Its palette is hardcoded from src/styles/global.css tokens (generate.py:22-23): change both together.
+- Deploy: every push to `main` runs `.github/workflows/deploy.yml` (`withastro/action@v6` -> `actions/deploy-pages@v5`). There is no staging; merging to `main` publishes.
+- If `api.fontsource.org` is unreachable the build still succeeds with fallback fonts; that is not a code bug.
+
+## Architecture
+- One-page site, two routes: `src/pages/index.astro` (es) and `src/pages/en/index.astro` (en) both render `src/components/Home.astro`, which composes the section components inside `src/layouts/Base.astro`. Add a section by creating a component and adding it to `Home.astro` (and a nav key in `ui.ts` if it needs an anchor).
+- Data flow: `src/i18n/ui.ts` imports both profile files as namespaces and exports `content = { es, en }` and `getLang(locale)` (`'en'` -> en, anything else -> `es`). Each section does `content[getLang(Astro.currentLocale)]` and `ui[lang]`. Section order is set in `Home.astro`; new section = component + entry there + data in both profile files (+ strings in `ui.ts`). No props are passed from `Home.astro`; the locale comes from the route.
+- `src/data/profile.en.ts` is not a full copy: `solutions`, `apps`, `projects`, `experience` are derived from the Spanish data (`es.x.map(...)` merged with English text keyed by `id`/`name`). Structural fields (ids, stack, links, images) are edited only in `profile.ts`; `profile.en.ts` holds translations. A new item in `profile.ts` needs a matching key in the English text map or its English fields come out `undefined`.
+- `Base.astro` owns all `<head>` SEO: canonical, `hreflang` alternates, Open Graph (`public/og.png`), schema.org `Person` JSON-LD, Fonts, and the inline language-redirect script.
+- Images: icons are official SVGs in `src/assets/icons/` (mostly Simple Icons; see Tech icons below) and app screenshots in `src/assets/apps/<app>/`, loaded with `import.meta.glob` and resolved by file name (`Hero.astro` moons, `src/lib/icons.ts`, `Solutions.astro`). Stack group keys differ per language (`'Frontend y móvil'` vs `'Frontend and mobile'`) and `profile.en.ts` maps them by hand. `Hero.astro` shows `src/assets/avatar.{jpg,png,webp}` only if the file exists.
+- Styling: plain CSS, tokens in `src/styles/global.css`; palette and contrast ratios documented in `docs/design/palette.md` (Spanish).
 
 ## Astro: official docs only
 - Before writing Astro code, use the `astro` skill (`.claude/skills/astro/`, rules extracted from docs.astro.build with sources) and, for anything not there, the Astro Docs MCP (`mcp__astro-docs__search_astro_docs`, `.mcp.json`). Never rely on memory: models know older Astro APIs.
 - Design skills (local only, gitignored; copied from omniweb): `unslop` (direction: exact, technical, sober; one UI accent cyan; amber only for the `//` section signature), `design-taste-frontend`, `impeccable`, `ui-ux-pro-max`.
 - i18n: Astro i18n, `es` default at `/`, `en` at `/en/` (both pages render `src/components/Home.astro`). UI strings in `src/i18n/ui.ts`; content in `src/data/profile.ts` (es) and `src/data/profile.en.ts` (en, same exports): change both. Browser language detection is a client script in `src/layouts/Base.astro` (GitHub Pages has no server).
-- Data flow: `src/i18n/ui.ts` imports both profile files as namespaces and exports `content = { es, en }` and `getLang(locale)` (`'en'` -> en, anything else -> `es`). Sections read `const { x } = content[getLang(Astro.currentLocale)]` and `ui[lang]` for UI strings. Section order is set in `src/components/Home.astro`. New section = component + entry in `Home.astro` + data in both profile files (+ strings in `ui.ts` if any).
 - Fonts: Astro Fonts API (`astro.config.mjs:10-13`), IBM Plex Sans/Mono via fontsource, CSS vars `--font-sans` / `--font-mono`. No `<link>` font tags.
 - Tech icons: official SVG only in src/assets/icons/ (never text or hand-drawn stand-ins), mapped in src/lib/icons.ts: name -> slug in `slugs`, brand hex in `brand`, `adjust` entry if contrast < 3:1 on --surface. scripts/diagrams/generate.py reads the same folder.
 - Markup: `semantic-html` skill. Visual direction: `frontend-design`. UI review: `web-design-guidelines`.
 
-## Deploy
-Push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml` (`withastro/action@v6` + `actions/deploy-pages@v5`); `site: https://rkortega94.github.io`. No manual step.
-
 ## Content: no assumptions
-- Every claim in `src/data/profile.ts` needs a source row in `docs/evidence.md`; no source, no claim. Never invent metrics, dates, employers or production status.
+- Every claim in `src/data/profile.ts` needs a source row in `docs/evidence.md`; no source, no claim. Its source paths are relative to `/mnt/datos/proyectos/` on the owner's machine; if they are unreachable, ask instead of assuming. Never invent metrics, dates, employers or production status.
 - Recruiter-style review: `tech-resume-optimizer` skill, checked against `docs/evidence.md`.
 
 ## Memory and tools
