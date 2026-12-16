@@ -119,6 +119,17 @@ export const solutions = [
     ],
     stack: ['Spring Cloud', 'gRPC', 'Docker', 'GitHub Actions', 'nginx'],
   },
+  {
+    id: 'portafolio',
+    title: 'Este portafolio',
+    problem: 'Mostrar el trabajo con afirmaciones comprobables, sin métricas ni estados inventados.',
+    built: [
+      'Sitio estático en Astro 7 en español e inglés, con detección del idioma del navegador y sitemap por idioma.',
+      'Cada afirmación tiene su fuente registrada en un documento de evidencia; sin fuente, no se publica.',
+      'Despliegue automático a GitHub Pages con GitHub Actions en cada push a main.',
+    ],
+    stack: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
+  },
 ];
 
 // Store-style banners in src/assets/apps/<id>/ (feature.png + shot-N.png), generated from real captures of each app.

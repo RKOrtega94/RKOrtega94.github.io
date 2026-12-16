@@ -101,6 +101,15 @@ const solutionText: Record<string, { title: string; problem: string; built: stri
       'Blue/green deployment with rollback, reusable CI/CD workflows and e2e tests.',
     ],
   },
+  portafolio: {
+    title: 'This portfolio',
+    problem: 'Showing the work with verifiable claims, no made-up metrics or status.',
+    built: [
+      'Static site in Astro 7 in Spanish and English, with browser language detection and a per-language sitemap.',
+      'Every claim has its source recorded in an evidence document; no source, no claim.',
+      'Automatic deployment to GitHub Pages with GitHub Actions on every push to main.',
+    ],
+  },
 };
 export const solutions = es.solutions.map((s) => ({ ...s, ...solutionText[s.id] }));
 
