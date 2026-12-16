@@ -1,13 +1,25 @@
 # CLAUDE.md
 
-`rkortega_dev`: personal portfolio. Astro 7 (`astro ^7.5.1`, minimal template), npm, no integrations yet. Read `AGENTS.md` (Astro's own guide links).
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+`rkortega_dev`: personal portfolio, static site on GitHub Pages (`https://rkortega94.github.io`). Astro 7 (`astro ^7.5.1`), npm, Node `>=22.23.4`, TypeScript strict. Integrations: `@astrojs/sitemap` (per-locale) and the Astro Fonts API (IBM Plex Sans/Mono via fontsource, in `astro.config.mjs`). Read `AGENTS.md` (Astro's own guide links). `README.md` is the untouched Astro starter: ignore it.
 
 ## Commands
 ```bash
 npm run dev      # dev server (agents: `npx astro dev --background`, then `astro dev stop|status|logs`)
-npm run build    # static build to dist/ (only check available: no test runner yet)
+npm run build    # static build to dist/ (only check available: no test runner, no `@astrojs/check`)
 npm run preview
 ```
+- Deploy: every push to `main` runs `.github/workflows/deploy.yml` (`withastro/action` -> `actions/deploy-pages`). There is no staging; merging to `main` publishes.
+- If `api.fontsource.org` is unreachable the build still succeeds with fallback fonts; that is not a code bug.
+
+## Architecture
+- One-page site, two routes: `src/pages/index.astro` (es) and `src/pages/en/index.astro` (en) both render `src/components/Home.astro`, which composes the section components inside `src/layouts/Base.astro`. Add a section by creating a component and adding it to `Home.astro` (and a nav key in `ui.ts` if it needs an anchor).
+- Data flow: each section component does `content[getLang(Astro.currentLocale)]` and `ui[lang]` from `src/i18n/ui.ts`. No props are passed from `Home.astro`; the locale comes from the route.
+- `src/data/profile.en.ts` is not a full copy: `solutions`, `apps`, `projects`, `brands`, `experience` are derived from the Spanish data (`es.x.map(...)` merged with English text keyed by `id`/`name`). Structural fields (ids, stack, links, images) are edited only in `profile.ts`; `profile.en.ts` holds translations. A new item in `profile.ts` needs a matching key in the English text map or its English fields come out `undefined`.
+- `Base.astro` owns all `<head>` SEO: canonical, `hreflang` alternates, Open Graph (`public/og.png`), schema.org `Person` JSON-LD, Fonts, and the inline language-redirect script.
+- Images: icons are Simple Icons SVGs in `src/assets/icons/` and app screenshots in `src/assets/apps/<app>/`, both loaded with `import.meta.glob` and resolved by file name. App stacks use Simple Icons slugs directly (`brands` in `profile.ts`, `<slug>.svg`); the Stack section maps display names to slugs in a `slugs` table inside `Stack.astro`, so a new stack entry needs a row there (missing ones fall back to initials). Stack group keys differ per language (`'Frontend y móvil'` vs `'Frontend and mobile'`) and `profile.en.ts` maps them by hand. `Hero.astro` shows `src/assets/avatar.{jpg,png,webp}` only if the file exists.
+- Styling: plain CSS, tokens in `src/styles/global.css`; palette and contrast ratios documented in `docs/design/palette.md` (Spanish).
 
 ## Astro: official docs only
 - Before writing Astro code, use the `astro` skill (`.claude/skills/astro/`, rules extracted from docs.astro.build with sources) and, for anything not there, the Astro Docs MCP (`mcp__astro-docs__search_astro_docs`, `.mcp.json`). Never rely on memory: models know older Astro APIs.
@@ -16,7 +28,7 @@ npm run preview
 - Markup: `semantic-html` skill. Visual direction: `frontend-design`. UI review: `web-design-guidelines`.
 
 ## Content: no assumptions
-- Every claim in `src/data/profile.ts` needs a source row in `docs/evidence.md`; no source, no claim. Never invent metrics, dates, employers or production status.
+- Every claim in `src/data/profile.ts` needs a source row in `docs/evidence.md`; no source, no claim. Its source paths are relative to `/mnt/datos/proyectos/` on the owner's machine; if they are unreachable, ask instead of assuming. Never invent metrics, dates, employers or production status.
 - Recruiter-style review: `tech-resume-optimizer` skill, checked against `docs/evidence.md`.
 
 ## Memory and tools
