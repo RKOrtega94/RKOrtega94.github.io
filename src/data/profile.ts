@@ -11,6 +11,7 @@ export const profile = {
     github: 'https://github.com/RKOrtega94',
     linkedin: 'https://www.linkedin.com/in/rkortega/',
     email: 'rkortega94@gmail.com',
+    whatsapp: '593983213769',
   },
 };
 
