@@ -12,7 +12,7 @@ Each solution card shows a long problem paragraph, all `built` bullets, cyan tex
 
 ## In scope
 
-- **WC-RF-01 (order SUPERSEDED by WC-RF-52, WC-RF-64; icon filtering by WC-RF-73):** Solution card = title, one-sentence `summary` (<= 20 words, only from existing `problem`/`built`), status line, visual, tech icons, `<details>` with the existing `built` bullets (text unchanged). Cyan text tags removed.
+- **WC-RF-01 (order SUPERSEDED by WC-RF-52, WC-RF-64; icon filtering by WC-RF-73):** Solution card = title, one-sentence `summary` (<= 20 words, only from existing `problem`/`built`), status line, visual, tech icons, `<details>` with the existing `built` bullets (text unchanged). Cyan text tags removed. _(Amended 2026-12-24 by `ui-ux-improvements` RF-06, RF-09: visible cue and equal media box)_
 - **WC-RF-02 (SUPERSEDED by WC-RF-54, Amendment 3):** `facturacion` and `arquitectura`: architecture diagram (semantic HTML, `<figure>`/`<figcaption>`), tiers left to right on wide containers, top to bottom on narrow; decorative CSS arrows; nodes with icon + label; data-driven (`diagram`).
 - **WC-RF-03 (SUPERSEDED by WC-RF-54, Amendment 3; `firma` card removed by WC-RF-68, Amendment 6):** `firma`: signing flow with the same component (Documento, Certificado PKCS#12/PKCS#11, Firma CMS, Sello de tiempo RFC 3161, PDF firmado).
 - **WC-RF-04:** `saas`: keep the screenshots strip.
@@ -106,8 +106,8 @@ Authorized by the orchestrator (2026-12-14) after review. IDs of this feature ca
 
 Authorized by the user ("mejora los grids, quita los espacios en blanco, los diagramas más pequeños", 2026-12-14).
 
-- **WC-RF-64:** all solution cards use one grid from 64rem: `minmax(0, 1fr) minmax(0, 1.15fr)`; left = title, summary, status, icons, details; right = visual (diagram or Salonware strip), `align-self: center`. Below 64rem: one column, visual after status. `.full`/`.shots` special cases and `repeat(5, auto) 1fr` rows are removed (supersede WC-RF-62 rows, WC-RF-63 1x sizing).
-- **WC-RF-65 (`min-width` amended by WC-RF-75):** diagram `img`: `width: 100%; max-height: 16rem; object-fit: contain`; below 64rem `min-width: 30rem` with horizontal scroll (WC-RF-59 amended).
+- **WC-RF-64:** all solution cards use one grid from 64rem: `minmax(0, 1fr) minmax(0, 1.15fr)`; left = title, summary, status, icons, details; right = visual (diagram or Salonware strip), `align-self: center`. Below 64rem: one column, visual after status. `.full`/`.shots` special cases and `repeat(5, auto) 1fr` rows are removed (supersede WC-RF-62 rows, WC-RF-63 1x sizing). _(Amended 2026-12-24 by `ui-ux-improvements` RF-06, RF-09: visible cue and equal media box)_ _(Superseded/Amended 2026-12-24 by `redesign-ficha-tecnica`, see its SPEC, section Supersedes)_
+- **WC-RF-65 (`min-width` amended by WC-RF-75):** diagram `img`: `width: 100%; max-height: 16rem; object-fit: contain`; below 64rem `min-width: 30rem` with horizontal scroll (WC-RF-59 amended). _(Amended 2026-12-24 by `ui-ux-improvements` RF-09: shared aspect ratio replaces `max-height: 16rem`)_
 - **WC-RF-66 (fontsize/width SUPERSEDED by WC-RF-75):** `generate.py`: smaller nodes (width 0.8in, fontsize 10), `pad` 0.15, `nodesep` 0.35, `ranksep` 0.5, cluster fontsize 10; PostgreSQL label on 3 lines.
 - **WC-RF-67:** Salonware shots 180px wide (densities 1,2). Rhythm: card padding 1.25rem, card gap 1rem, inner margins .25-.5rem.
 - **WC-CA-41:** diagrams <= ~1750x1000 px; at 1920px no empty column beside text; `npm run diagrams` and `npm run build` pass.
@@ -161,8 +161,8 @@ Authorized by the orchestrator (2026-12-14) after the final review. Evidence: `d
 
 Authorized by the user (2026-12-14). Replaces the "Ver detalles" `<details>` on the 3 solution cards and the 4 AI items.
 
-- **WC-RF-79:** whole card clickable, no visible "Ver detalles" button. The card title (`h3`/`h4`) holds a `<button type="button" aria-haspopup="dialog" aria-controls>` (accessible name = title) whose `::after` stretches over the card (`position: relative`). Diagram scroll box (only while it overflows) and screenshots strip sit above it (`z-index: 1`). Card hover / `:has(button:focus-visible)`: border `--primary`, `translateY(-2px)`, shadow, focus ring; decorative `↗` (aria-hidden) top-right.
-- **WC-RF-80:** one `<dialog>` per item (`DetailDialog.astro`), opened with `showModal()`: title (h2), status, extra visual (diagram large, or Salonware screenshots), former `built`/`points` bullets, visible close button (`ui.close`: Cerrar / Close). Esc, backdrop click (`event.target === dialog`) and `closedby="any"` close it; native focus return. One delegated `<script>` (Astro processed). `ui.details` removed; no `<details>`/summary CSS.
+- **WC-RF-79:** whole card clickable, no visible "Ver detalles" button. The card title (`h3`/`h4`) holds a `<button type="button" aria-haspopup="dialog" aria-controls>` (accessible name = title) whose `::after` stretches over the card (`position: relative`). Diagram scroll box (only while it overflows) and screenshots strip sit above it (`z-index: 1`). Card hover / `:has(button:focus-visible)`: border `--primary`, `translateY(-2px)`, shadow, focus ring; decorative `↗` (aria-hidden) top-right. _(Amended 2026-12-24 by `ui-ux-improvements` RF-06: visible "Ver detalle" text added; `↗` no longer the only cue)_
+- **WC-RF-80:** one `<dialog>` per item (`DetailDialog.astro`), opened with `showModal()`: title (h2), status, extra visual (diagram large, or Salonware screenshots), former `built`/`points` bullets, visible close button (`ui.close`: Cerrar / Close). Esc, backdrop click (`event.target === dialog`) and `closedby="any"` close it; native focus return. One delegated `<script>` (Astro processed). `ui.details` removed; no `<details>`/summary CSS. _(Amended 2026-12-24 by `ui-ux-improvements` RF-02, RF-08, RF-17: closing CTA, heading order, grouped bullets)_
 - **WC-RF-81:** CSS-only animation (`@starting-style`, `transition-behavior: allow-discrete` on `display`/`overlay`); `::backdrop` fade + blur + dim; `prefers-reduced-motion` -> no transition/transform; `prefers-reduced-transparency` -> solid backdrop; `html:has(dialog[open]) { overflow: hidden }`. Dialog: width <= 48rem, body max-height 85dvh scrolls, padding 1.5rem, `--surface`, `--line`, `--radius`; < 40rem near full-screen.
 - **WC-CA-51 · WC-RF-79..81:** built HTML has 0 `<details>` and 7 `<dialog>` (es and en); `npm run build` passes.
 
@@ -191,3 +191,8 @@ Authorized by the user (2026-12-15). Scope: `TechIcons.astro` and `src/lib/icons
 - **WC-RF-88:** icons 20 px high (gRPC wide mark 42x20), gap `.625rem`; `title` tooltip and sr-only names kept; `forced-colors: active` -> `CanvasText`.
 - **WC-CA-54 · WC-RF-86..88:** built `#trabajo` icons carry inline brand color; `npm run build` passes.
 
+
+## Amendment 12 (metric per solution)
+
+- 2026-12-24, owner: optional `metric` per solution (value + label), shown in card and dialog; facturacion and arquitectura have one, saas none; saas status = En desarrollo.
+- Supersedes the fixed card contents of WC-RF-01 / WC-RF-64 (title, summary, status, icons, visual): the card now also shows `metric` between summary and status when present; the dialog shows it under the title.

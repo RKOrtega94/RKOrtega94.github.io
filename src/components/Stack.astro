@@ -10,6 +10,10 @@ const { stack } = content[lang];
 const widths: Record<string, number> = { AWS: 24, gRPC: 28 };
 // Each copy must be wider than the row, or the loop shows a gap: short groups are repeated inside the copy.
 const MIN_ITEMS = 14;
+// Same speed in every row: duration = width of one copy / SPEED (px per second). The script below measures the width;
+// the inline value is the no-JS fallback, from an estimated average chip width.
+const SPEED = 18;
+const EST_ITEM_WIDTH = 105;
 const groups = Object.entries(stack).map(([group, names]) => {
   const items = names.map((name) => ({ name, Svg: icon(name), width: widths[name] ?? 16 }));
   const reps = Math.ceil(MIN_ITEMS / items.length);
@@ -19,12 +23,12 @@ const groups = Object.entries(stack).map(([group, names]) => {
 
 <section id="stack" class="section" aria-labelledby="stack-title">
   <div class="wrap">
-    <h2 id="stack-title" class="section-title">{t.stack}</h2>
+    <h2 id="stack-title" class="sr-only">{t.stack}</h2>
     <dl>
       {groups.map(({ group, count, items }, row) => (
         <div class="row">
           <dt class="mono">{group}</dt>
-          <dd class="marquee" style={`--dur: ${items.length * 3.5}s`} data-reverse={row % 2 === 1 ? '' : undefined}>
+          <dd class="marquee" style={`--dur: ${(items.length * EST_ITEM_WIDTH) / SPEED}s`} data-reverse={row % 2 === 1 ? '' : undefined}>
             <div class="track">
               {/* second copy makes the loop seamless; hidden from assistive tech */}
               {[0, 1].map((copy) => (
@@ -46,6 +50,16 @@ const groups = Object.entries(stack).map(([group, names]) => {
     </dl>
   </div>
 </section>
+
+<script define:vars={{ SPEED }}>
+  const setDurations = () => {
+    document.querySelectorAll('.marquee').forEach((row) => {
+      row.style.setProperty('--dur', `${row.querySelector('ul').getBoundingClientRect().width / SPEED}s`);
+    });
+  };
+  setDurations();
+  document.fonts.ready.then(setDurations);
+</script>
 
 <style>
   dl { margin: 0; display: grid; gap: 1.5rem; }

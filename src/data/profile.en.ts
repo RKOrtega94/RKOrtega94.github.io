@@ -59,25 +59,33 @@ export const ai = [
   },
 ];
 
-const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'problem' | 'summary' | 'built' | 'diagramAlt'>> = {
+const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'problem' | 'summary' | 'built' | 'diagramAlt' | 'metric'>> = {
   facturacion: {
-    status: 'In testing: issuing runs against the SRI test environment.',
+    status: 'Factuware: in daily use for invoicing. The server-based system issues in the SRI test environment.',
     title: 'Electronic invoicing and signing',
+    metric: { value: '1 codebase', label: 'for Android and desktop; iOS in progress' },
     problem: 'Issue electronic invoices following a tax authority\'s rules (for example, the SRI in Ecuador) and manage sales, inventory and payments in one system. Also sign and validate PDFs with recognized certificates without sending the documents to third parties.',
     summary: 'Issues electronic receipts (for example, Ecuador\'s SRI), manages sales, inventory and payments, and signs PDFs with recognized certificates.',
     built: [
+      { label: 'Server-based system', items: [
       'One system organized in modules (modular monolith, Spring Boot): invoicing, catalog, inventory, warehouses, orders, payments and notifications.',
       'Tax module, plan-based licensing and several companies in the same system, with each module\'s data kept separate in PostgreSQL.',
-      'Angular admin panel and Factuware, an app (Kotlin Multiplatform) that signs documents with a digital certificate (XAdES-BES) and sends them to the SRI from the device itself, with no server.',
+      'Angular admin panel.',
+      ] },
+      { label: 'Factuware', items: [
+      'Factuware, a free app (Kotlin Multiplatform) for Android and desktop: it signs documents with a digital certificate (XAdES-BES) and sends them to the SRI from the device itself, with no accounts, no server and no invoice limit. It keeps customers, products and stock, and produces the document as a PDF.',
+      'In-house SRI client (Kotlin Multiplatform): sends the signed document to the SRI SOAP web services for reception and authorization, and generates and validates the access key.',
+      ] },
+      { label: 'Electronic signature', items: [
       'In-house library (Kotlin Multiplatform) that reads digital certificates, signs, and adds a timestamp proving when the signing happened, with no external dependencies. Standards: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
       'Firmaware, an app for Android and desktop (iOS in progress): encrypted library, document scanning, signing tokens (PKCS#11) and handwritten signatures.',
       'Signature validation on web and mobile.',
-      'Firmaware: Android and desktop; iOS in progress.',
+      ] },
     ],
     diagramAlt: 'Invoicing: the Angular panel calls the Spring Boot monolith, which stores in PostgreSQL with one schema per module. The monolith issues receipts to the SRI (in testing). Separately, the Factuware app signs with XAdES-BES and sends to the SRI from the device, with no server of its own.',
   },
   saas: {
-    status: 'Demo with sample data.',
+    status: 'In development. Demo with test data.',
     title: 'Web app for service businesses',
     problem: 'Businesses such as salons, barbershops and spas that keep their schedule, clients and cash in notebooks or chats.',
     summary: 'Schedule, clients and cash register for salons, barbershops and spas, instead of notebooks or chats.',
@@ -89,6 +97,7 @@ const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'probl
   arquitectura: {
     status: 'Tested locally; not yet deployed to production.',
     title: 'Architecture, modernization and DevOps',
+    metric: { value: '21 modules', label: 'in one system; each can be split out as a service' },
     problem: 'Systems that grew without order: too many small services that are hard to run, or a single system so tangled nobody dares change it.',
     summary: 'Brings order to systems that grew without it: many small services or one tangled system.',
     built: [
@@ -106,6 +115,11 @@ const appText: Record<string, { featureAlt: string; shots: string[] }> = {
     // The banner images themselves are in Spanish (real screenshots of the app).
     featureAlt: 'Salonware on desktop and mobile: schedule and home',
     shots: ['Your day, per professional', 'Your salon at a glance', 'Cash register per branch', 'Clients with history', 'Team and hours'],
+  },
+  factuware: {
+    // The banner images themselves are in Spanish (real screenshots of the app).
+    featureAlt: 'Factuware on a phone: home with invoiced sales',
+    shots: ['Your sales at a glance', 'Invoice authorized by the SRI', 'The document as a PDF', 'Customers, products and stock'],
   },
 };
 export const apps = es.apps.map((a) => ({ ...a, ...appText[a.id] }));
@@ -149,4 +163,22 @@ const projectText: Record<string, string> = {
 };
 export const projects = es.projects.map((p) => ({ ...p, description: projectText[p.name] }));
 
-export const experience = es.experience;
+// keyed by company (unique in the Spanish list)
+const experienceText: Record<string, { company?: string; title: string; period: string; description: string; highlight?: string }> = {
+  'Netby IT Consulting': { title: 'Development Specialist', period: 'Jul 2026 – present', description: 'I maintain and modernize legacy systems and build new applications with Java and Spring Boot.' },
+  'Abitmedia S.A.': { title: 'Software Engineer', period: 'Apr 2024 – Jun 2026', description: 'I moved blocking processes to events with Apache Kafka: latency of critical services dropped from more than 2 minutes to 180 ms. CI/CD with Jenkins, no manual steps. I published Flutter apps on the App Store and Google Play.', highlight: 'from more than 2 minutes to 180 ms' },
+  'SODIG S.A.': { title: 'Full-stack Developer', period: 'Nov 2023 – Mar 2024', description: 'Web platforms and mobile apps with Flutter. Identity validation (KYC) with biometric verification.' },
+  'Prolipa': { title: 'Software Developer', period: 'Dec 2022 – Nov 2023', description: 'Web and mobile solutions; modernization of legacy systems.' },
+  'Profesional independiente': { company: 'Independent', title: 'Software Consultant', period: 'Nov 2020 – present', description: 'I recovered transport systems already in production (Android, Angular, Node.js) and deployed them with Nginx and load balancing.' },
+};
+export const experience = es.experience.map((j) => ({ ...j, ...experienceText[j.company] }));
+
+export const results = {
+  title: 'Latency of critical services',
+  before: { label: 'blocking processes', value: '+2 min' },
+  after: { label: 'events', value: '180 ms' },
+  cells: [
+    { value: '21 modules', label: 'in one system' },
+    { value: '1 codebase', label: 'Android and desktop' },
+  ],
+};

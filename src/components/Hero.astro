@@ -1,103 +1,89 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import { content, getLang, ui } from '../i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
-const { profile } = content[lang];
-
-// Drop a photo at src/assets/avatar.{jpg,png,webp} and it replaces the initials automatically.
-const found = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/avatar.{jpg,jpeg,png,webp}', { eager: true }));
-const avatar = found[0]?.default;
-const initials = profile.name.split(' ').map((w) => w[0]).join('');
-
-// Orbiting "moons": the core stack (src/data/profile.ts `stack`, official Simple Icons marks) + AI agents (Material "smart_toy", localized name).
-const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>('../assets/icons/*.svg', { eager: true });
-const moons = [
-  ['openjdk', 'Java'], ['springboot', 'Spring Boot'], ['kotlin', 'Kotlin'], ['rust', 'Rust'],
-  ['angular', 'Angular'], ['react', 'React'], ['postgresql', 'PostgreSQL'], ['docker', 'Docker'], ['php', 'PHP'], ['laravel', 'Laravel'], ['bot', t.moonBot],
-].map(([slug, name]) => ({ name, Svg: icons[`../assets/icons/${slug}.svg`].default }));
+const { profile, results } = content[lang];
 ---
 
-<section class="wrap hero" aria-labelledby="hero-title">
-  <div class="text">
-    <p class="mono status"><span aria-hidden="true">●</span> {t.status}</p>
-    <h1 id="hero-title">{profile.name}</h1>
-    <p class="role mono">{profile.role}</p>
-    <p class="summary">{profile.summary}</p>
-    <div class="cta">
-      <a class="btn" href="#contacto">{t.ctaPrimary}</a>
-      <a class="btn ghost" href="#trabajo">{t.ctaSecondary}</a>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="text">
+      <p class="status"><span class="dot" aria-hidden="true"></span>{t.status}</p>
+      <h1 id="hero-title">{profile.name}<span class="stop" aria-hidden="true">.</span></h1>
+      <p class="role mono">{profile.role}</p>
+      <p class="summary">{profile.summary}</p>
+      <div class="actions">
+        <a class="btn" href="#contacto">{t.ctaPrimary}</a>
+        <a class="btn btn-ghost" href="#casos">{t.ctaSecondary}</a>
+      </div>
+      <ul class="links">
+        <li><a href={profile.links.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> {t.newTab}</span> <span aria-hidden="true">↗</span></a></li>
+        <li><a href={profile.links.github} target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> {t.newTab}</span> <span aria-hidden="true">↗</span></a></li>
+      </ul>
     </div>
-    <ul class="links">
-      <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
-      <li><a href={profile.links.github} rel="me">GitHub</a></li>
-    </ul>
-  </div>
-  <div class="planet">
-    <div class="avatar">
-      {avatar
-        ? <Image src={avatar} alt={profile.name} widths={[320, 640]} sizes="20rem" priority />
-        : <span class="mono initials" aria-hidden="true">{initials}</span>}
-    </div>
-    <ul class="moons" aria-label={t.moons}>
-      {moons.map(({ name, Svg }, i) => (
-        <li style={`--i: ${i}; --n: ${moons.length}`} title={name}>
-          <Svg width={20} height={20} fill="currentColor" aria-hidden="true" />
-          <span class="sr-only">{name}</span>
-        </li>
-      ))}
-    </ul>
+    <aside class="results" aria-labelledby="results-title">
+      <div class="body">
+        <p id="results-title" class="meta">{t.results}</p>
+        <p class="title">{results.title}</p>
+        <dl class="ba">
+          <div class="before">
+            <dt class="meta">{t.before} · {results.before.label}</dt>
+            <dd>{results.before.value}</dd>
+            <span class="track" aria-hidden="true"><span class="fill fill-before"></span></span>
+          </div>
+          <div class="after">
+            <dt class="meta">{t.after} · {results.after.label}</dt>
+            <dd>{results.after.value}</dd>
+            <span class="track" aria-hidden="true"><span class="fill fill-after"></span></span>
+          </div>
+        </dl>
+      </div>
+      <ul class="cells">
+        {results.cells.map((c) => (
+          <li><strong>{c.value}</strong><span>{c.label}</span></li>
+        ))}
+      </ul>
+    </aside>
   </div>
 </section>
 
 <style>
-  .hero { display: grid; gap: 1.5rem; align-items: center; padding-block: 3rem 4rem; }
-  @media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3rem; min-height: calc(100svh - var(--header-h) - var(--bar-top)); padding-block: 4rem; } }
-  .status { color: var(--ok); font-size: .875rem; margin: 0 0 1.25rem; }
-  h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 600; margin: 0; letter-spacing: -.02em; }
-  .role { color: var(--primary); font-size: clamp(1rem, 2.2vw, 1.25rem); margin: .75rem 0 1.5rem; }
-  .summary { color: var(--muted); font-size: 1.125rem; max-width: 36rem; margin: 0 0 2rem; }
+  .hero { position: relative; border-bottom: 1px solid var(--line); background-image: radial-gradient(rgb(148 160 184 / .16) 1px, transparent 1.2px); background-size: 24px 24px; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 90% at 25% 40%, transparent, var(--bg) 100%); opacity: .75; pointer-events: none; }
+  .hero-grid { position: relative; z-index: 1; display: grid; gap: 2.5rem; align-items: center; padding-block: 3rem 4rem; }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: 3.5rem; padding-block: var(--section-gap); } }
+  .status { display: inline-flex; align-items: center; gap: .625rem; max-width: 100%; margin: 0; padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--muted); font-size: var(--text-secondary); line-height: 1.4; }
+  .dot { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+  h1 { font-size: var(--fs-hero); font-weight: 600; line-height: .95; letter-spacing: calc(var(--tracking-tight) * 1.5); margin: 1.5rem 0 1.25rem; }
+  .stop { color: var(--primary); }
+  .role { color: var(--primary); font-size: 1rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 1.25rem; }
+  .summary { color: var(--muted); font-size: 1.125rem; max-width: min(36rem, 70ch); margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .links { display: flex; gap: 1.5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
   .links a { display: inline-block; padding-block: .5rem; color: var(--muted); }
   .links a:hover { color: var(--text); }
-  .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .btn { background: var(--text); color: var(--bg); padding: .75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background-color .15s ease-out; }
-  .btn:hover { background: var(--primary); color: var(--bg); }
-  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .ghost:hover { background: var(--surface); color: var(--text); }
-  /* planet: avatar plus a tilted elliptical orbit; moons pass behind (top half) and in front (bottom half) */
-  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  .planet { --size: min(18rem, 60vw); position: relative; justify-self: center; width: var(--size); aspect-ratio: 1; margin-block: 2rem; }
-  .avatar { position: absolute; inset: 0; z-index: 2; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
-  /* no transform here: it would create a stacking context and moons could not pass behind the avatar */
-  .moons { list-style: none; margin: 0; padding: 0; }
-  .moons li {
-    --rx: calc(var(--size) * .68); --ry: calc(var(--size) * .22);
-    position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem;
-    display: grid; place-items: center; border-radius: 50%; color: var(--text);
-    background: var(--moon-bg); border: 1px solid var(--moon-line);
-    -webkit-backdrop-filter: var(--moon-blur); backdrop-filter: var(--moon-blur); box-shadow: var(--moon-shadow);
-    --x: calc(cos(var(--a)) * var(--rx)); --y: calc(sin(var(--a)) * var(--ry));
-    /* ellipse point rotated by the orbit tilt (-14deg) */
-    transform: translate(calc(var(--x) * cos(-14deg) - var(--y) * sin(-14deg)), calc(var(--x) * sin(-14deg) + var(--y) * cos(-14deg))) scale(calc(.85 + sin(var(--a)) * .15));
-    /* sin >= 0 is the near half of the orbit: above the avatar (z 2) */
-    z-index: calc(round(down, sin(var(--a)) + 1, 1) * 2 + 1);
-    animation: orbit 40s linear infinite; animation-delay: calc(-40s * var(--i) / var(--n));
-  }
-  /* gradient rim, same mask as the header; off in fallbacks via --glass-rim-o */
-  .moons li::before {
-    content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 1px; pointer-events: none;
-    background: var(--glass-rim); opacity: var(--glass-rim-o);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  @keyframes orbit { to { --a: 360deg; } }
-  .planet:hover .moons li { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .moons li { animation-play-state: paused; } }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 63.99rem) { .planet { order: -1; --size: 11rem; margin-block: 1rem 2rem; } .moons li { width: 1.5rem; height: 1.5rem; margin: -.75rem; } .moons :global(svg) { width: 14px; height: 14px; } .initials { font-size: 2.5rem; } }
-  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .initials { font-size: clamp(3rem, 8vw, 5rem); color: var(--muted); }
+
+  .results { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 30px 60px color-mix(in srgb, var(--bg) 45%, transparent); overflow: hidden; }
+  .body { padding: 1.5rem 1.5rem 1.25rem; }
+  .body > p { margin: 0; }
+  .body .title { font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: .375rem 0 1.5rem; }
+  .ba { margin: 0; }
+  .ba > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+  .ba > div:last-child { margin-bottom: 0; }
+  .ba dt, .ba dd { margin: 0; }
+  .ba dd { color: var(--text); font: 400 var(--fs-meta)/1.4 var(--font-mono), ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .ba dd { text-transform: none; letter-spacing: normal; }
+  .after dd { color: var(--primary); }
+  .track { flex: 1 0 100%; height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .fill { display: block; height: 100%; border-radius: 3px; }
+  .fill-before { width: 100%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--muted) 45%, var(--surface)) 0 6px, color-mix(in srgb, var(--muted) 30%, var(--surface)) 6px 8px); }
+  .fill-after { width: 3.5%; min-width: 14px; background: var(--primary); box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 60%, transparent); }
+  @media (prefers-reduced-motion: no-preference) { .fill { animation: grow .8s ease-out both; transform-origin: left; } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .cells { display: grid; grid-template-columns: 1fr 1fr; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .cells li { padding: 1.25rem 1.5rem; }
+  .cells li + li { border-left: 1px solid var(--line); }
+  .cells strong { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: var(--tracking-tight); color: var(--primary); margin-bottom: .5rem; }
+  .cells span { font-size: var(--text-secondary); color: var(--muted); line-height: 1.4; display: block; }
 </style>

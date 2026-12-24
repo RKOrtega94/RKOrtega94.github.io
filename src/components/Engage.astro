@@ -1,34 +1,45 @@
 ---
+import { statSync } from 'node:fs';
 import { content, getLang, ui } from '../i18n/ui';
+import SectionHeader from './SectionHeader.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const { engage, profile, services } = content[lang];
 
-// project/team: mailto with an encoded subject; job: LinkedIn. TODO(needs data): CV PDF link, rendered only when it exists.
+// project/team: mailto with an encoded subject; job: LinkedIn.. The job card also links the CV PDF.
 type Kind = (typeof engage)[number]['kind'];
 const subjects: Record<Exclude<Kind, 'job'>, string> = { project: t.mailSubjects.project, team: t.mailSubjects.team };
+const cvKb = Math.round(statSync('public/cv-robinson-ortega.pdf').size / 1024);
 const href = (kind: Kind) =>
   kind === 'job' ? profile.links.linkedin : `mailto:${profile.links.email}?subject=${encodeURIComponent(subjects[kind])}`;
 ---
 
-<section id="trabajar" class="section" aria-labelledby="engage-title">
+<section id="servicios" class="section" aria-labelledby="servicios-title">
+  <span id="trabajar" class="alias" aria-hidden="true"></span>
   <div class="wrap">
-    <h2 id="engage-title" class="section-title">{t.engageTitle}</h2>
-    <ul>
+    <SectionHeader id="servicios" />
+    <ul class="hairline">
       {engage.map((e) => (
         <li>
-          <article aria-labelledby={`engage-${e.kind}`}>
+          <article class="row" aria-labelledby={`engage-${e.kind}`}>
             <h3 id={`engage-${e.kind}`}>{e.title}</h3>
-            <p class="who">{e.who}</p>
-            <p class="get">{e.get}</p>
-            <a class="btn" href={href(e.kind)} rel={e.kind === 'job' ? 'me' : undefined}>{e.cta}</a>
+            <dl>
+              <div><dt class="meta">{t.offerHeads.who}</dt><dd>{e.who}</dd></div>
+              <div><dt class="meta">{t.offerHeads.get}</dt><dd class="get">{e.get}</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn" href={href(e.kind)} {...(e.kind === 'job' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{e.cta}{e.kind === 'job' && <span class="sr-only"> {t.newTab}</span>}</a>
+              {e.kind === 'job' && (
+                <a class="btn btn-ghost" href="/cv-robinson-ortega.pdf" download="cv-robinson-ortega.pdf">{t.downloadCv(cvKb)}</a>
+              )}
+            </div>
           </article>
         </li>
       ))}
     </ul>
-    <h3 class="offer-title">{t.offerTitle}</h3>
-    <dl class="offer">
+    <h3 class="offer-title meta">{t.offerTitle}</h3>
+    <dl class="cells">
       {services.map((s) => (
         <div>
           <dt>{s.title}</dt>
@@ -40,21 +51,23 @@ const href = (kind: Kind) =>
 </section>
 
 <style>
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 52rem) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  li { display: grid; }
-  article { display: flex; flex-direction: column; gap: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
-  h3 { font-size: 1.25rem; margin: 0; }
-  p { margin: 0; }
-  .who { color: var(--text); }
+  .row { display: grid; gap: .75rem; padding: 1.5rem 0; }
+  @media (min-width: 48rem) {
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: start; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  }
+  h3 { font-size: 1.25rem; line-height: 1.4; margin: 0; }
+  dl { margin: 0; }
+  dl div { display: grid; align-content: start; gap: .5rem; }
+  .row dt { margin: 0; }
+  .row dd { margin: 0; }
   .get { color: var(--muted); }
-  .offer-title { font-size: 1.0625rem; margin: 2rem 0 1rem; }
-  .offer { margin: 0; display: grid; gap: 1rem 2rem; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 40rem) { .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) { .offer { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .offer div { padding-top: .75rem; }
-  dt { font-weight: 600; }
-  dd { margin: .15rem 0 0; color: var(--muted); font-size: .9375rem; }
-  .btn { align-self: flex-start; margin-top: auto; background: transparent; color: var(--text); border: 1px solid var(--line); padding: .75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: border-color .15s ease-out, color .15s ease-out; }
-  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .offer-title { margin: 2.5rem 0 1rem; font-weight: 400; }
+  .cells { margin: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 40rem) { .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cells div { background: var(--bg); padding: 1.25rem; margin: 0; display: block; }
+  .cells dt { font-weight: 600; }
+  .cells dd { margin: .25rem 0 0; color: var(--muted); font-size: .9375rem; }
 </style>

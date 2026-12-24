@@ -1,0 +1,21 @@
+---
+import { getLang, sections, type SectionId } from '../i18n/ui';
+
+interface Props { id: SectionId; link?: { href: string; label: string; download?: string } }
+const { id, link } = Astro.props;
+const { n, label } = sections(getLang(Astro.currentLocale)).find((s) => s.id === id)!;
+---
+
+<div class="sh">
+  <span class="num mono" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+  <h2 id={`${id}-title`}>{label}</h2>
+  {link && <a class="btn btn-ghost" href={link.href} download={link.download}>{link.label}</a>}
+</div>
+
+<style>
+  .sh { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.125rem; padding-bottom: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .sh:has(+ .intro) { margin-bottom: .75rem; }
+  .num { font-size: calc(var(--fs-h2) * .65); line-height: 1; color: var(--primary); letter-spacing: -.02em; }
+  h2 { margin: 0; font-size: var(--fs-h2); font-weight: 600; letter-spacing: var(--tracking-tight); }
+  .btn { margin-left: auto; padding: .375rem .75rem; font-size: .875rem; }
+</style>

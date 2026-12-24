@@ -1,5 +1,5 @@
 // Single source of portfolio content. Sources: GitHub profile README and public repos of RKOrtega94.
-// shortcut: experience/education are empty until the LinkedIn data is provided (LinkedIn blocks automated reads).
+// shortcut: education stays unpublished until the owner provides it.
 
 export const profile = {
   name: 'Robinson Ortega',
@@ -69,30 +69,39 @@ export const ai = [
   },
 ];
 
-export interface Solution { id: string; status: string; title: string; problem: string; summary: string; built: string[]; stack: string[]; diagramAlt?: string }
+export interface BuiltGroup { label: string; items: string[] }
+export interface Solution { id: string; status: string; title: string; problem: string; summary: string; built: string[] | BuiltGroup[]; stack: string[]; diagramAlt?: string; metric?: { value: string; label: string } }
 
 export const solutions: Solution[] = [
   {
     id: 'facturacion',
-    status: 'En pruebas: la emisión es contra el ambiente de pruebas del SRI.',
+    status: 'Factuware: en uso diario para facturar. El sistema con servidor emite en el ambiente de pruebas del SRI.',
     title: 'Facturación y firma electrónica',
+    metric: { value: '1 código', label: 'para Android y escritorio; iOS en preparación' },
     problem: 'Emitir facturas y otros comprobantes electrónicos según las reglas de la autoridad tributaria (por ejemplo, el SRI en Ecuador) y controlar ventas, inventario y cobros en un solo sistema. Además, firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
     summary: 'Emite comprobantes electrónicos (por ejemplo, SRI Ecuador), controla ventas, inventario y cobros, y firma PDF con certificados reconocidos.',
     built: [
+      { label: 'Sistema con servidor', items: [
       'Un solo sistema ordenado por módulos (monolito modular, Spring Boot): facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
       'Módulo de impuestos, licencias según el plan y varias empresas en el mismo sistema, con los datos de cada módulo separados en PostgreSQL.',
-      'Panel de administración en Angular y Factuware, una app (Kotlin Multiplatform) que firma los comprobantes con certificado digital (XAdES-BES) y los envía al SRI desde el propio dispositivo, sin servidor.',
+      'Panel de administración en Angular.',
+      ] },
+      { label: 'Factuware', items: [
+      'Factuware, una app gratuita (Kotlin Multiplatform) para Android y escritorio: firma los comprobantes con certificado digital (XAdES-BES) y los envía al SRI desde el propio dispositivo, sin cuentas, sin servidor y sin límite de facturas. Lleva clientes, productos y existencias, y genera el comprobante en PDF.',
+      'Cliente del SRI propio (Kotlin Multiplatform): envía el comprobante firmado a los servicios web SOAP de recepción y autorización, y genera y valida la clave de acceso.',
+      ] },
+      { label: 'Firma electrónica', items: [
       'Librería propia (Kotlin Multiplatform) que lee certificados digitales, firma y agrega un sello de tiempo que prueba cuándo se firmó, sin dependencias externas. Estándares: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
       'Firmaware, app para Android y escritorio (iOS en preparación): biblioteca cifrada, escaneo de documentos, tokens de firma (PKCS#11) y firma manuscrita.',
       'Validación de firmas en web y móvil.',
-      'Firmaware: Android y escritorio; iOS en preparación.',
+      ] },
     ],
     stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Kotlin', 'Keycloak'],
     diagramAlt: 'Facturación: el panel Angular llama al monolito Spring Boot, que guarda en PostgreSQL con un esquema por módulo. El monolito emite comprobantes al SRI (en pruebas). Aparte, la app Factuware firma con XAdES-BES y envía al SRI desde el dispositivo, sin servidor propio.',
   },
   {
     id: 'saas',
-    status: 'Demostración con datos de prueba.',
+    status: 'En desarrollo. Demostración con datos de prueba.',
     title: 'Aplicación web para negocios de servicios',
     problem: 'Negocios como salones, barberías y spas que llevan agenda, clientes y caja en cuadernos o chats.',
     summary: 'Agenda, clientes y caja para salones, barberías y spas, en lugar de cuadernos o chats.',
@@ -106,6 +115,7 @@ export const solutions: Solution[] = [
     id: 'arquitectura',
     status: 'Probado en local; aún sin despliegue en producción.',
     title: 'Arquitectura, modernización y DevOps',
+    metric: { value: '21 módulos', label: 'en un solo sistema; cada uno se puede separar como servicio' },
     problem: 'Sistemas que crecieron sin orden: demasiados servicios pequeños difíciles de operar, o un sistema único tan enredado que nadie se atreve a cambiarlo.',
     summary: 'Ordena sistemas que crecieron sin orden: muchos servicios pequeños o un sistema único enredado.',
     built: [
@@ -125,6 +135,12 @@ export const apps = [
     featureAlt: 'Salonware en escritorio y móvil: agenda e inicio',
     shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
   },
+  {
+    id: 'factuware',
+    name: 'Factuware',
+    featureAlt: 'Factuware en el celular: inicio con ventas facturadas',
+    shots: ['Tus ventas de un vistazo', 'Factura autorizada por el SRI', 'El comprobante en PDF', 'Clientes, productos y existencias'],
+  },
 ];
 
 export const stack: Record<string, string[]> = {
@@ -135,7 +151,6 @@ export const stack: Record<string, string[]> = {
 };
 
 // Ways to work with me. `kind` picks the action in Engage.astro: project/team = mailto with subject, job = LinkedIn. Offer wording, not a track-record claim.
-// TODO(needs data): CV PDF link for the job card; nothing is rendered until it exists.
 export const engage = [
   {
     kind: 'project' as const,
@@ -192,5 +207,24 @@ export interface Job {
   title: string;
   period: string;
   description: string;
+  current?: boolean;
+  highlight?: string;
+  tags?: string[];
 }
-export const experience: Job[] = [];
+export const experience: Job[] = [
+  { company: 'Netby IT Consulting', title: 'Especialista en desarrollo', period: 'jul. 2026 – actualidad', description: 'Mantengo y modernizo sistemas heredados y desarrollo aplicaciones nuevas con Java y Spring Boot.', current: true, tags: ['Java', 'Spring Boot'] },
+  { company: 'Abitmedia S.A.', title: 'Software Engineer', period: 'abr. 2024 – jun. 2026', description: 'Pasé procesos bloqueantes a eventos con Apache Kafka: la latencia de servicios críticos bajó de más de 2 minutos a 180 ms. CI/CD con Jenkins, sin pasos manuales. Publiqué apps Flutter en App Store y Google Play.', highlight: 'de más de 2 minutos a 180 ms', tags: ['Apache Kafka', 'Jenkins', 'Flutter'] },
+  { company: 'SODIG S.A.', title: 'Desarrollador full stack', period: 'nov. 2023 – mar. 2024', description: 'Plataformas web y apps móviles con Flutter. Validación de identidad (KYC) con verificación biométrica.', tags: ['Flutter'] },
+  { company: 'Prolipa', title: 'Desarrollador de software', period: 'dic. 2022 – nov. 2023', description: 'Soluciones web y móviles; modernización de sistemas heredados.' },
+  { company: 'Profesional independiente', title: 'Consultor de software', period: 'nov. 2020 – actualidad', description: 'Recuperé sistemas de transporte en producción (Android, Angular, Node.js) y los desplegué con Nginx y balanceo de carga.', current: true, tags: ['Android', 'Angular', 'Node.js', 'Nginx'] },
+];
+
+export const results = {
+  title: 'Latencia de servicios críticos',
+  before: { label: 'procesos bloqueantes', value: '+2 min' },
+  after: { label: 'eventos', value: '180 ms' },
+  cells: [
+    { value: '21 módulos', label: 'en un solo sistema' },
+    { value: '1 código', label: 'Android y escritorio' },
+  ],
+};

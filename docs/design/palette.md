@@ -16,3 +16,10 @@ Fondo tinta oscura con dos señales: cian (enlaces, acción primaria) y ámbar (
 Todo texto supera WCAG AA (4.5:1) y AAA (7:1) salvo `--muted` sobre `--surface` (6.52, AA). Texto `--bg` sobre botón `--primary`: 10.48.
 
 Tipografía: IBM Plex Sans (texto) + IBM Plex Mono (acentos), vía Fonts API de Astro.
+
+## Excepciones (no son colores de marca)
+
+| Valor | Dónde | Por qué |
+|---|---|---|
+| Blanco translúcido y negro translúcido | `--glass`, `--glass-rim`, `--glass-shadow`, `--glass-line` y fondos hover/actual de `#site-menu a` | Solo el efecto de vidrio de la cabecera |
+| Negro opaco (`#000`) | Degradados de máscara CSS (cabecera, `.marquee`) | Nunca se pinta: solo define la transparencia de la máscara |

@@ -1,31 +1,53 @@
 ---
 import { content, getLang, ui } from '../i18n/ui';
+import SectionHeader from './SectionHeader.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const { experience } = content[lang];
+
+function parts(job: { description: string; highlight?: string }): [string, boolean][] {
+  const i = job.highlight ? job.description.indexOf(job.highlight) : -1;
+  if (!job.highlight || i < 0) return [[job.description, false]];
+  const end = i + job.highlight.length;
+  return [[job.description.slice(0, i), false], [job.highlight, true], [job.description.slice(end), false]];
+}
 ---
 
 {experience.length > 0 && (
-  <div class="experience">
-    <h3 id="exp-title">{t.experience}</h3>
-    <ol aria-labelledby="exp-title">
-      {experience.map((job) => (
-        <li>
-          <p class="mono period">{job.period}</p>
-          <h4>{job.title} · {job.company}</h4>
-          <p>{job.description}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
+  <section id="experiencia" class="section" aria-labelledby="experiencia-title">
+    <div class="wrap">
+      <SectionHeader id="experiencia" link={{ href: '/cv-robinson-ortega.pdf', label: t.downloadCvShort, download: 'cv-robinson-ortega.pdf' }} />
+      <ol class="hairline">
+        {experience.map((job) => (
+          <li>
+            <p class="meta period">
+              {job.current && <span class="dot" aria-hidden="true"></span>}
+              {job.current && <span class="sr-only">{t.current}</span>}
+              {job.period}
+            </p>
+            <div>
+              <h3>{job.title} · {job.company}</h3>
+              <p class="desc">
+                {parts(job).map(([text, strong]) => (strong ? <strong>{text}</strong> : text))}
+              </p>
+              {job.tags?.length && <ul class="chips" aria-label={t.techs}>{job.tags.map((tag) => <li class="chip">{tag}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 )}
 
 <style>
-  .experience { margin-top: 3rem; }
-  h3 { font-size: 1.25rem; margin: 0 0 1rem; }
-  ol { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid var(--line); display: grid; gap: 2rem; }
-  .period { color: var(--muted); font-size: .85rem; margin: 0; }
-  h4 { margin: .25rem 0 .5rem; font-size: 1.1rem; }
-  p { color: var(--muted); margin: 0; }
+  /* direct children only: a bare `li` also hit the chips' li */
+  .hairline > li { display: grid; gap: .5rem; padding: 1.5rem 0; }
+  @media (min-width: 48rem) { .hairline > li { grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; } }
+  .period { margin: 0; line-height: 1.4; }
+  .dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: var(--primary); }
+  strong { color: var(--text); font-weight: 600; }
+  h3 { margin: 0 0 .5rem; font-size: 1.1rem; line-height: 1.4; }
+  .desc { color: var(--muted); margin: 0; max-width: 70ch; }
+  .chips { margin-top: .75rem; }
 </style>

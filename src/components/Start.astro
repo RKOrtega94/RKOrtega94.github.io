@@ -1,0 +1,42 @@
+---
+import { getLang, ui } from '../i18n/ui';
+import SectionHeader from './SectionHeader.astro';
+
+const t = ui[getLang(Astro.currentLocale)];
+// chat bubble, video call, document: decorative paths, drawn on a 24px grid.
+const startIcons = [
+  'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+  'M3 7h12v10H3zM15 11l6-4v10l-6-4',
+  'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+];
+---
+<section id="empezamos" class="section" aria-labelledby="empezamos-title">
+  <div class="wrap">
+    <SectionHeader id="empezamos" />
+    <ol class="start">
+      {t.startSteps.map((step, i) => (
+        <li class="card">
+          <span class="badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={startIcons[i]} /></svg>
+          </span>
+          <strong>{step.title}</strong>
+          <span class="detail">{step.detail}</span>
+          {i < t.startSteps.length - 1 && <span class="arrow" aria-hidden="true"></span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .start { margin: 0; padding: 0; list-style: none; display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .start li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: .5rem .625rem; padding: 1rem 1.25rem; }
+  .badge { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; color: var(--primary); }
+  .detail { grid-column: 1 / -1; color: var(--muted); font-size: var(--text-secondary); }
+  .arrow { position: absolute; left: 50%; top: 100%; height: 2.5rem; border-left: 2px solid var(--muted); }
+  .arrow::after { content: ''; position: absolute; left: -5px; bottom: 0; width: 8px; height: 8px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(135deg); }
+  @media (min-width: 48rem) {
+    .arrow { left: 100%; top: 50%; width: 2.5rem; height: 0; border-left: 0; border-top: 2px solid var(--muted); }
+    .arrow::after { left: auto; right: 0; bottom: auto; top: -5px; transform: rotate(45deg); }
+  }
+</style>

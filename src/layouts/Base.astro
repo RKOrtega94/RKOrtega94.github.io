@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { icon } from '../lib/icons';
-import { content, getLang, homePath, languages, ui, type Lang } from '../i18n/ui';
+import { content, getLang, homePath, languages, ui, whatsappHref, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -15,7 +15,7 @@ const { profile } = content[lang];
 const alternates = (Object.keys(languages) as Lang[]).map((l) => ({ l, href: new URL(homePath(l), Astro.site).href }));
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const WhatsApp = icon('WhatsApp');
-const waHref = `https://wa.me/${profile.links.whatsapp}?text=${encodeURIComponent(t.whatsappText)}`;
+const waHref = whatsappHref(lang);
 const ogImage = new URL('/og.png', Astro.site);
 // schema.org Person: helps search engines link this site to the same person on GitHub and LinkedIn
 const jsonLd = JSON.stringify({
@@ -77,13 +77,16 @@ const jsonLd = JSON.stringify({
     <a class="skip" href="#main">{t.skip}</a>
     <div class="top-sentinel" aria-hidden="true"></div>
     <slot />
-    {WhatsApp && <a class="wa" href={waHref} target="_blank" rel="noopener" aria-label={t.whatsappLabel}><WhatsApp aria-hidden="true" focusable="false" width="24" height="24" fill="currentColor" /></a>}
+    {WhatsApp && <a class="wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-label={`${t.whatsappLabel} ${t.newTab}`}><span class="wa-label" aria-hidden="true">WhatsApp</span><WhatsApp aria-hidden="true" focusable="false" width="24" height="24" fill="currentColor" /></a>}
     <div class="bottom-sentinel" aria-hidden="true"></div>
   </body>
 </html>
 
 <style>
   /* Top-layer dialog and popover render above this fixed link: no z-index, no overlap JS. */
-  .wa { position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); transition: color .15s ease-out, border-color .15s ease-out; }
+  .wa { position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: .5rem; min-width: 50px; height: 50px; padding-inline: 12px; box-sizing: border-box; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); transition: color .15s ease-out, border-color .15s ease-out; }
+  .wa { text-decoration: none; }
+  .wa-label { display: none; font-size: var(--text-secondary); }
+  .wa:hover .wa-label, .wa:focus-visible .wa-label { display: inline; }
   .wa:hover, .wa:focus-visible { color: var(--primary); border-color: var(--primary); }
 </style>
