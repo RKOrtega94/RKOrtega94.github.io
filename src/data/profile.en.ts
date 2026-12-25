@@ -11,7 +11,7 @@ export const profile = {
 export const services = [
   { title: 'Migration', text: 'I move a system from many small services to a single one organized in modules, or the other way around, step by step and without rewriting the business rules.' },
   { title: 'Web', text: 'Websites and web apps with Angular, React and Astro, accessible and tested from start to finish.' },
-  { title: 'Mobile', text: 'Native apps for Android and desktop with Kotlin Multiplatform and Compose, such as Factuware and Firmaware (iOS in progress). Also apps for several platforms with Flutter.' },
+  { title: 'Mobile', text: 'Native apps for Android and desktop with Kotlin Multiplatform and Compose, such as the invoicing and document signing apps (iOS in progress). Also apps for several platforms with Flutter.' },
   { title: 'Architecture', text: 'How to organize a system so it can grow without turning into a problem: clear modules (Clean, DDD), services that talk through contracts (gRPC), security in one place and blue/green deployment (two copies, one live and one standby).' },
   { title: 'Analysis', text: 'First write down what to build and how, then the code: requirements, spec and plan, with each requirement linked to its test (Spec-Driven Development).' },
   { title: 'AI agents', text: 'AI agents that answer with their sources (RAG: they look things up in a knowledge base before answering) and teams of agents that help build software.' },
@@ -59,30 +59,19 @@ export const ai = [
   },
 ];
 
-const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'problem' | 'summary' | 'built' | 'diagramAlt' | 'metric'>> = {
+const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'problem' | 'summary' | 'built' | 'diagramAlt' | 'detailAlt' | 'cardNote' | 'note' | 'metric'>> = {
   facturacion: {
-    status: 'Factuware: in daily use for invoicing. The server-based system issues in the SRI test environment.',
-    title: 'Electronic invoicing and signing',
-    metric: { value: '1 codebase', label: 'for Android and desktop; iOS in progress' },
-    problem: 'Issue electronic invoices following a tax authority\'s rules (for example, the SRI in Ecuador) and manage sales, inventory and payments in one system. Also sign and validate PDFs with recognized certificates without sending the documents to third parties.',
-    summary: 'Issues electronic receipts (for example, Ecuador\'s SRI), manages sales, inventory and payments, and signs PDFs with recognized certificates.',
-    built: [
-      { label: 'Server-based system', items: [
-      'One system organized in modules (modular monolith, Spring Boot): invoicing, catalog, inventory, warehouses, orders, payments and notifications.',
-      'Tax module, plan-based licensing and several companies in the same system, with each module\'s data kept separate in PostgreSQL.',
-      'Angular admin panel.',
-      ] },
-      { label: 'Factuware', items: [
-      'Factuware, a free app (Kotlin Multiplatform) for Android and desktop: it signs documents with a digital certificate (XAdES-BES) and sends them to the SRI from the device itself, with no accounts, no server and no invoice limit. It keeps customers, products and stock, and produces the document as a PDF.',
-      'In-house SRI client (Kotlin Multiplatform): sends the signed document to the SRI SOAP web services for reception and authorization, and generates and validates the access key.',
-      ] },
-      { label: 'Electronic signature', items: [
-      'In-house library (Kotlin Multiplatform) that reads digital certificates, signs, and adds a timestamp proving when the signing happened, with no external dependencies. Standards: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
-      'Firmaware, an app for Android and desktop (iOS in progress): encrypted library, document scanning, signing tokens (PKCS#11) and handwritten signatures.',
-      'Signature validation on web and mobile.',
-      ] },
+    status: 'In development. The invoicing app in daily use; the Monolith issues in the SRI test environment.',
+    title: 'Electronic invoicing and signing platform',
+    problem: 'Issue electronic invoices following a tax authority\'s rules (for example, the SRI in Ecuador), sign and validate documents, and manage sales, inventory and payments.',
+    summary: 'A website, a server-based system, an accounting agent and mobile apps to invoice and sign.',
+    cardNote: 'The mobile apps do not connect to the Monolith.',
+    note: 'The mobile apps do not connect to the Monolith.',
+    diagramAlt: 'Overview. The web application calls the Monolith, which connects to the SRI (test environment) and to certificate validation. The Monolith connects to the Accounting agent over MCP. The invoicing app connects to the SRI and to certificate validation; the signing app, to certificate validation. The mobile apps do not connect to the Monolith.',
+    detailAlt: [
+      'With a server: the web application, built in Angular, calls the Spring Boot Monolith over REST with JWT. The web application signs in with Keycloak and the Monolith validates the token. The Monolith uses PostgreSQL with one schema per module and encrypts certificates and secrets with Vault. Inside the Monolith, Invoicing uses Signing (XAdES) and there is the Assistant. Invoicing calls the SRI over SOAP in the test environment and Signing queries certificate validation (OCSP / CRL). The web application chat reaches the Assistant and the Assistant connects to the MCP server of the Accounting agent. The Accounting agent (Python, FastAPI) does RAG with pgvector.',
+      'On the device, with no server of its own: the invoicing app (Kotlin Multiplatform, signing library and SRI client) calls the SRI over SOAP and queries certificate validation (OCSP / CRL). The signing app (Kotlin Multiplatform, signing library) queries certificate validation (OCSP / CRL). The mobile apps do not connect to the Monolith.',
     ],
-    diagramAlt: 'Invoicing: the Angular panel calls the Spring Boot monolith, which stores in PostgreSQL with one schema per module. The monolith issues receipts to the SRI (in testing). Separately, the Factuware app signs with XAdES-BES and sends to the SRI from the device, with no server of its own.',
   },
   saas: {
     status: 'In development. Demo with test data.',
@@ -97,28 +86,57 @@ const solutionText: Record<string, Pick<es.Solution, 'title' | 'status' | 'probl
   arquitectura: {
     status: 'Tested locally; not yet deployed to production.',
     title: 'Architecture, modernization and DevOps',
-    metric: { value: '21 modules', label: 'in one system; each can be split out as a service' },
+    metric: { value: '19 modules', label: 'in one system; each can be split out as a service' },
     problem: 'Systems that grew without order: too many small services that are hard to run, or a single system so tangled nobody dares change it.',
     summary: 'Brings order to systems that grew without it: many small services or one tangled system.',
     built: [
-      'Several Spring Boot services merged into one system of 21 modules; each module can be split back out as a service.',
+      'Several Spring Boot services merged into one system of 19 modules; each module can be split back out as a service.',
       'Services talk through defined contracts (gRPC), with published shared libraries, a single entry point (gateway) and centralized security.',
       'Blue/green deployment (two copies, one live and one standby) with rollback, reusable CI/CD workflows and end-to-end tests.',
     ],
     diagramAlt: 'Architecture: a single entry point (gateway) leads to three Spring Boot services (A, B and C) that talk to each other over gRPC, and to centralized security. Separately, deployment: nginx in front of two copies, blue and green (systemd services), with rollback from green to blue. Not connected to the above, CI/CD with GitHub Actions builds a jar and a Docker image.',
   },
 };
-export const solutions = es.solutions.map((s) => ({ ...s, ...solutionText[s.id] }));
+// keyed by part name (Spanish)
+const partText: Record<string, Pick<es.Part, 'role' | 'does' | 'status' | 'connects'> & { name?: string }> = {
+  'Aplicación web': { name: 'Web application', role: 'Access from the browser', status: 'In development',
+    does: "The platform's front end, with public PDF signing and validation.",
+    connects: 'Monolith over REST + JWT; Keycloak for sign-in. Chat with the Assistant.' },
+  Monolito: { name: 'Monolith', role: 'Server-based core', status: 'Issues in the SRI test environment',
+    does: 'Invoicing, signing of tax documents (XAdES) and of PDFs, and an assistant.',
+    connects: 'Keycloak, PostgreSQL (one schema per module), Vault (encrypts certificates and secrets), the SRI over SOAP, certificate validation (OCSP / CRL) and timestamping. Accounting agent over MCP.' },
+  'Agente contable': { name: 'Accounting agent', role: 'Accounting questions', status: 'In development',
+    does: 'Answers with RAG; calculations are done by code.',
+    connects: 'Offers an MCP server to the Monolith.' },
+  'Aplicación de facturación': { name: 'Invoicing app', role: 'Issues tax documents on the device', status: 'In daily use; Android and desktop, iOS in progress',
+    does: 'Invoices from the device, with no server of its own.',
+    connects: 'SRI over SOAP and certificate validation (OCSP / CRL); own signing library and SRI client. Does not connect to the Monolith.' },
+  'Aplicación de firmas': { name: 'Signing app', role: 'Signs and validates PDFs on the device', status: "In the author's own use; Android and desktop, iOS in progress",
+    does: 'Signs, validates and keeps PDF documents on your own computer or phone, without uploading them to a server.',
+    connects: 'Shares the signing library with the invoicing app; certificate validation (OCSP / CRL). Does not connect to the Monolith.' },
+};
+export const solutions: es.Solution[] = es.solutions.map((s) => ({
+  ...s,
+  ...solutionText[s.id],
+  parts: s.parts?.map((p) => ({ ...p, ...partText[p.name] })),
+}));
 
-const appText: Record<string, { featureAlt: string; shots: string[] }> = {
+const appText: Record<string, { name?: string; featureAlt: string; shots: string[] }> = {
   salonware: {
     // The banner images themselves are in Spanish (real screenshots of the app).
     featureAlt: 'Salonware on desktop and mobile: schedule and home',
     shots: ['Your day, per professional', 'Your salon at a glance', 'Cash register per branch', 'Clients with history', 'Team and hours'],
   },
-  factuware: {
+  web: {
+    name: 'Web application',
+    // The screenshots themselves are in Spanish.
+    featureAlt: 'Web application in a browser window: administration panel',
+    shots: ['Platform applications', 'Administration panel', 'Permissions per role', 'Electronic signature setup', 'PDF signing without signing in'],
+  },
+  invoicing: {
+    name: 'Invoicing app',
     // The banner images themselves are in Spanish (real screenshots of the app).
-    featureAlt: 'Factuware on a phone: home with invoiced sales',
+    featureAlt: 'Invoicing app on a phone: home with invoiced sales',
     shots: ['Your sales at a glance', 'Invoice authorized by the SRI', 'The document as a PDF', 'Customers, products and stock'],
   },
 };
@@ -178,7 +196,7 @@ export const results = {
   before: { label: 'blocking processes', value: '+2 min' },
   after: { label: 'events', value: '180 ms' },
   cells: [
-    { value: '21 modules', label: 'in one system' },
+    { value: '19 modules', label: 'in one system' },
     { value: '1 codebase', label: 'Android and desktop' },
   ],
 };

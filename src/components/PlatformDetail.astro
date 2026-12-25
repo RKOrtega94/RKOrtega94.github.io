@@ -1,0 +1,54 @@
+---
+// Body of the dialog for a case made of several projects (`parts`): detailed diagram, note and one row per part.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getLang, ui } from '../i18n/ui';
+import type { Solution } from '../data/profile';
+import TechIcons from './TechIcons.astro';
+
+interface Props { solution: Solution; wide: ImageMetadata; server: ImageMetadata; device: ImageMetadata }
+const { solution: s, wide, server, device } = Astro.props;
+const t = ui[getLang(Astro.currentLocale)];
+const [serverAlt, deviceAlt] = s.detailAlt!;
+---
+
+<figure class="full">
+  <Image class="wide" src={wide} alt={`${t.detailDiagram()} ${serverAlt} ${deviceAlt}`} widths={[1040, 2080]} sizes="65rem" />
+  <div class="halves">
+    <Image src={server} alt={`${t.detailDiagram(1)} ${serverAlt}`} widths={[384, 768]} sizes="(min-width: 24rem) 24rem, 100vw" />
+    <Image src={device} alt={`${t.detailDiagram(2)} ${deviceAlt}`} widths={[384, 768]} sizes="(min-width: 24rem) 24rem, 100vw" />
+  </div>
+  <figcaption>
+    <p>{s.note}</p>
+  </figcaption>
+</figure>
+<ul class="parts">
+  {s.parts!.map((p) => (
+    <li>
+      <h4>{p.name}</h4>
+      <div><p>{p.does}</p><p class="muted">{p.status}</p></div>
+      <p class="muted"><span>{t.connectsTo}:</span> {p.connects}</p>
+      <TechIcons names={p.stack} labels />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .full { margin: 1.25rem 0 1.5rem; }
+  .full img { display: block; width: 100%; height: auto; }
+  /* The wide diagram only from 60rem, where its labels render at 12px or more. */
+  .full .wide { display: none; }
+  .halves { display: grid; gap: 1rem; align-items: start; justify-content: center; grid-template-columns: minmax(0, 24rem); }
+  @media (min-width: 48rem) { .halves { grid-template-columns: repeat(2, minmax(0, 24rem)); } }
+  @media (min-width: 60rem) { .full .wide { display: block; } .halves { display: none; } }
+  @media (max-width: 22.5rem) { .halves { margin-inline: -1rem; } }
+  figcaption { color: var(--muted); font-size: .8125rem; margin-top: .5rem; }
+  figcaption p { margin: 0; }
+  .parts { list-style: none; margin: 0 0 1.5rem; padding: 0; border-top: 1px solid var(--line); }
+  .parts > li { display: grid; gap: .5rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+  .parts h4 { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .parts p { margin: 0; }
+  .muted { color: var(--muted); }
+  .muted span { color: var(--text); }
+  @media (min-width: 64rem) { .parts > li { grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.3fr) 11rem; } }
+</style>

@@ -2,15 +2,15 @@
 import { getLang, ui } from '../i18n/ui';
 import type { BuiltGroup } from '../data/profile';
 
-interface Props { id: string; title: string; status?: string; items: string[] | BuiltGroup[]; level: 3 | 4 }
-const { id, title, status, items, level } = Astro.props;
+interface Props { id: string; title: string; status?: string; items?: string[] | BuiltGroup[]; level: 3 | 4; wide?: boolean }
+const { id, title, status, items = [], level, wide } = Astro.props;
 const t = ui[getLang(Astro.currentLocale)];
 const Title = `h${level}` as 'h3' | 'h4';
 const Label = `h${level + 1}` as 'h4' | 'h5';
 const groups: BuiltGroup[] = typeof items[0] === 'object' ? (items as BuiltGroup[]) : [];
 ---
 
-<dialog class="modal" id={id} aria-labelledby={`${id}-title`} closedby="any">
+<dialog class:list={["modal", { wide }]} id={id} aria-labelledby={`${id}-title`} closedby="any">
   <div class="body">
     <header>
       <Title id={`${id}-title`} class="dlg-title">{title}</Title>
@@ -26,7 +26,7 @@ const groups: BuiltGroup[] = typeof items[0] === 'object' ? (items as BuiltGroup
             <ul class="built">{g.items.map((b) => <li>{b}</li>)}</ul>
           </>
         ))
-      : <ul class="built">{(items as string[]).map((b) => <li>{b}</li>)}</ul>}
+      : items.length > 0 && <ul class="built">{(items as string[]).map((b) => <li>{b}</li>)}</ul>}
     <footer>
       <p>{t.needSomething}</p>
       <a class="btn" href="#contacto" data-close>{t.ctaPrimary}</a>
@@ -60,6 +60,23 @@ const groups: BuiltGroup[] = typeof items[0] === 'object' ? (items as BuiltGroup
   }
   .body { max-height: 85dvh; overflow-y: auto; padding: 1.5rem; }
   @media (max-width: 40rem) { dialog.modal { max-height: none; } .body { max-height: calc(100dvh - 1rem); padding: 1rem; } }
+  /* Wide variant (platform case): full screen below 48rem. */
+  dialog.modal.wide { width: min(68rem, calc(100vw - 1rem)); overflow: hidden; }
+  /* Sticky header so Close stays reachable; scroll-padding keeps focused items from hiding under it. */
+  dialog.modal.wide .body { padding-top: 0; scroll-padding-top: 6rem; }
+  dialog.modal.wide header { position: sticky; top: 0; z-index: 1; background: var(--surface); margin-inline: -1.5rem; padding: 1.5rem 1.5rem .5rem; }
+  @media (max-width: 40rem) {
+    dialog.modal.wide .body { padding-top: 0; scroll-padding-top: 8.5rem; }
+    dialog.modal.wide header { margin-inline: -1rem; padding: 1rem 1rem .5rem; }
+  }
+  @media (max-width: 47.99rem) {
+    dialog.modal.wide { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+    dialog.modal.wide .body { max-height: 100dvh; }
+    /* The banner and shots below the platform diagrams shrink instead of keeping the diagram's 37.5rem. */
+    dialog.modal.wide .body :global(.dlg-visual .feature) { min-width: 0; }
+    dialog.modal.wide .body :global(.dlg-visual .strip img) { min-width: 0; width: 240px; }
+    dialog.modal.wide .body :global(.dlg-visual .strip.landscape img) { width: 85vw; max-width: 420px; }
+  }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
   .dlg-title { font-size: 1.375rem; margin: 0; }
   .group { font-size: 1rem; margin: 1.25rem 0 0; }

@@ -2,16 +2,16 @@
 import { icon, color } from '../lib/icons';
 import { getLang, ui } from '../i18n/ui';
 
-interface Props { names: string[] }
-const { names } = Astro.props;
+interface Props { names: string[]; labels?: boolean }
+const { names, labels = false } = Astro.props;
 const t = ui[getLang(Astro.currentLocale)];
 ---
 
-<ul class="tech" aria-label={t.techs}>
+<ul class:list={["tech", { labels }]} aria-label={t.techs}>
   {names.map((name) => {
     const Svg = icon(name);
     return Svg
-      ? <li title={name} style={`color:${color(name)}`}><Svg width={name === 'gRPC' ? 42 : 20} height={20} fill="currentColor" aria-hidden="true" /><span class="sr">{name}</span></li>
+      ? <li title={name} style={`color:${color(name)}`}><Svg width={name === 'gRPC' ? 42 : labels ? 14 : 20} height={labels ? 14 : 20} fill="currentColor" aria-hidden="true" /><span class={labels ? "mono" : "sr"}>{name}</span></li>
       : <li class="chip mono">{name}</li>;
   })}
 </ul>
@@ -21,5 +21,8 @@ const t = ui[getLang(Astro.currentLocale)];
   .tech li { display: flex; align-items: center; color: var(--text); }
   @media (forced-colors: active) { .tech li:not(.chip) { color: CanvasText !important; } }
   .tech li :global(svg) { flex: none; pointer-events: none; }
+  /* Visible names (platform detail): muted mono text, the icon keeps the brand colour. */
+  .labels { gap: .25rem .75rem; align-content: flex-start; }
+  .labels span { margin-left: .35rem; color: var(--muted); font-size: .75rem; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

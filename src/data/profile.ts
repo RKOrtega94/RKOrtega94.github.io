@@ -19,7 +19,7 @@ export const profile = {
 export const services = [
   { title: 'Migración', text: 'Paso un sistema de muchos servicios pequeños a uno solo ordenado por módulos, o al revés, por partes y sin reescribir las reglas del negocio.' },
   { title: 'Web', text: 'Sitios y aplicaciones web con Angular, React y Astro, accesibles y probados de punta a punta.' },
-  { title: 'Móvil', text: 'Apps nativas para Android y escritorio con Kotlin Multiplatform y Compose, como Factuware y Firmaware (iOS en preparación). También apps para varias plataformas con Flutter.' },
+  { title: 'Móvil', text: 'Apps nativas para Android y escritorio con Kotlin Multiplatform y Compose, como las de facturación y de firma de documentos (iOS en preparación). También apps para varias plataformas con Flutter.' },
   { title: 'Arquitectura', text: 'Cómo organizar un sistema para que crezca sin volverse un problema: módulos claros (Clean, DDD), servicios que se comunican con contratos (gRPC), seguridad en un solo lugar y despliegue blue/green (dos copias, una activa y otra de relevo).' },
   { title: 'Análisis', text: 'Primero se escribe qué hay que hacer y cómo, después el código: requisitos, especificación y plan, con cada requisito enlazado a su prueba (Spec-Driven Development).' },
   { title: 'Agentes de IA', text: 'Agentes de IA que responden con sus fuentes (RAG: buscan en una base de conocimiento antes de responder) y equipos de agentes que ayudan a desarrollar software.' },
@@ -70,34 +70,48 @@ export const ai = [
 ];
 
 export interface BuiltGroup { label: string; items: string[] }
-export interface Solution { id: string; status: string; title: string; problem: string; summary: string; built: string[] | BuiltGroup[]; stack: string[]; diagramAlt?: string; metric?: { value: string; label: string } }
+// A piece of a case made of several projects. `mobile` groups it under "mobile apps" on the card.
+export interface Part { name: string; role: string; does: string; status: string; connects: string; stack: string[]; mobile?: true }
+// With `parts` the card shows them instead of metric/stack; `diagramAlt` describes the overview, `detailAlt` the two halves of the detailed diagram.
+export interface Solution { id: string; status: string; title: string; problem: string; summary: string; built?: string[] | BuiltGroup[]; parts?: Part[]; stack: string[]; diagramAlt?: string; detailAlt?: [string, string]; cardNote?: string; note?: string; metric?: { value: string; label: string } }
 
 export const solutions: Solution[] = [
   {
     id: 'facturacion',
-    status: 'Factuware: en uso diario para facturar. El sistema con servidor emite en el ambiente de pruebas del SRI.',
-    title: 'Facturación y firma electrónica',
-    metric: { value: '1 código', label: 'para Android y escritorio; iOS en preparación' },
-    problem: 'Emitir facturas y otros comprobantes electrónicos según las reglas de la autoridad tributaria (por ejemplo, el SRI en Ecuador) y controlar ventas, inventario y cobros en un solo sistema. Además, firmar y validar PDF con certificados reconocidos sin enviar los documentos a terceros.',
-    summary: 'Emite comprobantes electrónicos (por ejemplo, SRI Ecuador), controla ventas, inventario y cobros, y firma PDF con certificados reconocidos.',
-    built: [
-      { label: 'Sistema con servidor', items: [
-      'Un solo sistema ordenado por módulos (monolito modular, Spring Boot): facturación, catálogo, inventario, bodegas, pedidos, pagos y notificaciones.',
-      'Módulo de impuestos, licencias según el plan y varias empresas en el mismo sistema, con los datos de cada módulo separados en PostgreSQL.',
-      'Panel de administración en Angular.',
-      ] },
-      { label: 'Factuware', items: [
-      'Factuware, una app gratuita (Kotlin Multiplatform) para Android y escritorio: firma los comprobantes con certificado digital (XAdES-BES) y los envía al SRI desde el propio dispositivo, sin cuentas, sin servidor y sin límite de facturas. Lleva clientes, productos y existencias, y genera el comprobante en PDF.',
-      'Cliente del SRI propio (Kotlin Multiplatform): envía el comprobante firmado a los servicios web SOAP de recepción y autorización, y genera y valida la clave de acceso.',
-      ] },
-      { label: 'Firma electrónica', items: [
-      'Librería propia (Kotlin Multiplatform) que lee certificados digitales, firma y agrega un sello de tiempo que prueba cuándo se firmó, sin dependencias externas. Estándares: PKCS#12, X.509, CMS/PKCS#7, RFC 3161.',
-      'Firmaware, app para Android y escritorio (iOS en preparación): biblioteca cifrada, escaneo de documentos, tokens de firma (PKCS#11) y firma manuscrita.',
-      'Validación de firmas en web y móvil.',
-      ] },
+    status: 'En desarrollo. La aplicación de facturación en uso diario; el Monolito emite en el ambiente de pruebas del SRI.',
+    title: 'Plataforma de facturación y firma electrónica',
+    problem: 'Emitir facturas y otros comprobantes electrónicos según las reglas de la autoridad tributaria (por ejemplo, el SRI en Ecuador), firmar y validar documentos, y controlar ventas, inventario y cobros.',
+    summary: 'Una web, un sistema con servidor, un agente contable y apps móviles para facturar y firmar.',
+    parts: [
+      { name: 'Aplicación web', role: 'Acceso desde el navegador', status: 'En desarrollo',
+        does: 'La interfaz de la plataforma, con firma y validación pública de PDF.',
+        connects: 'Monolito por REST + JWT; Keycloak para el inicio de sesión. Chat con el Asistente.',
+        stack: ['Angular', 'Keycloak'] },
+      { name: 'Monolito', role: 'Núcleo con servidor', status: 'Emite en el ambiente de pruebas del SRI',
+        does: 'Facturación, firma de comprobantes (XAdES) y de PDF, y un asistente.',
+        connects: 'Keycloak, PostgreSQL (un esquema por módulo), Vault (cifra certificados y secretos), el SRI por SOAP, validación de certificados (OCSP / CRL) y sello de tiempo. Agente contable por MCP.',
+        stack: ['Spring Boot', 'PostgreSQL', 'Keycloak', 'Vault'] },
+      { name: 'Agente contable', role: 'Consultas contables', status: 'En desarrollo',
+        does: 'Responde con RAG; los cálculos los hace el código.',
+        connects: 'Ofrece un servidor MCP al Monolito.',
+        stack: ['Python', 'FastAPI', 'pgvector'] },
+      { name: 'Aplicación de facturación', role: 'Emite comprobantes en el dispositivo', status: 'En uso diario; Android y escritorio, iOS en preparación', mobile: true,
+        does: 'Factura desde el dispositivo, sin servidor propio.',
+        connects: 'SRI por SOAP y validación de certificados (OCSP / CRL); biblioteca de firma y cliente del SRI propios. No se conecta al Monolito.',
+        stack: ['Kotlin Multiplatform'] },
+      { name: 'Aplicación de firmas', role: 'Firma y valida PDF en el dispositivo', status: 'En uso propio; Android y escritorio, iOS en preparación', mobile: true,
+        does: 'Firma, valida y guarda documentos PDF en el propio equipo, sin subirlos a un servidor.',
+        connects: 'Comparte la biblioteca de firma con la aplicación de facturación; validación de certificados (OCSP / CRL). No se conecta al Monolito.',
+        stack: ['Kotlin Multiplatform'] },
     ],
-    stack: ['Spring Boot', 'PostgreSQL', 'Angular', 'Kotlin', 'Keycloak'],
-    diagramAlt: 'Facturación: el panel Angular llama al monolito Spring Boot, que guarda en PostgreSQL con un esquema por módulo. El monolito emite comprobantes al SRI (en pruebas). Aparte, la app Factuware firma con XAdES-BES y envía al SRI desde el dispositivo, sin servidor propio.',
+    stack: [],
+    cardNote: 'Las apps móviles no se conectan al Monolito.',
+    note: 'Las apps móviles no se conectan al Monolito.',
+    diagramAlt: 'Vista general. La aplicación web llama al Monolito, que se conecta con el SRI (ambiente de pruebas) y con la validación de certificados. El Monolito se conecta con el Agente contable por MCP. La aplicación de facturación se conecta con el SRI y con la validación de certificados; la de firmas, con la validación de certificados. Las apps móviles no se conectan al Monolito.',
+    detailAlt: [
+      'Con servidor: la aplicación web, hecha en Angular, llama al Monolito en Spring Boot por REST y JWT. La aplicación web inicia sesión en Keycloak y el Monolito valida el token. El Monolito usa PostgreSQL con un esquema por módulo y cifra certificados y secretos con Vault. Dentro del Monolito, Facturación usa Firma (XAdES) y está el Asistente. Facturación llama al SRI por SOAP en ambiente de pruebas y Firma consulta la validación de certificados (OCSP / CRL). El chat de la aplicación web llega al Asistente y el Asistente se conecta con el Servidor MCP del Agente contable. El Agente contable (Python, FastAPI) hace RAG con pgvector.',
+      'En el dispositivo, sin servidor propio: la aplicación de facturación (Kotlin Multiplatform, biblioteca de firma y cliente del SRI) llama al SRI por SOAP y consulta la validación de certificados (OCSP / CRL). La aplicación de firmas (Kotlin Multiplatform, biblioteca de firma) consulta la validación de certificados (OCSP / CRL). Las apps móviles no se conectan al Monolito.',
+    ],
   },
   {
     id: 'saas',
@@ -115,11 +129,11 @@ export const solutions: Solution[] = [
     id: 'arquitectura',
     status: 'Probado en local; aún sin despliegue en producción.',
     title: 'Arquitectura, modernización y DevOps',
-    metric: { value: '21 módulos', label: 'en un solo sistema; cada uno se puede separar como servicio' },
+    metric: { value: '19 módulos', label: 'en un solo sistema; cada uno se puede separar como servicio' },
     problem: 'Sistemas que crecieron sin orden: demasiados servicios pequeños difíciles de operar, o un sistema único tan enredado que nadie se atreve a cambiarlo.',
     summary: 'Ordena sistemas que crecieron sin orden: muchos servicios pequeños o un sistema único enredado.',
     built: [
-      'Varios servicios Spring Boot reunidos en un solo sistema de 21 módulos; cada módulo se puede volver a separar como servicio.',
+      'Varios servicios Spring Boot reunidos en un solo sistema de 19 módulos; cada módulo se puede volver a separar como servicio.',
       'Los servicios se comunican con contratos definidos (gRPC), con librerías compartidas publicadas, una entrada única (gateway) y seguridad centralizada.',
       'Despliegue blue/green (dos copias, una activa y otra de relevo) con vuelta atrás (rollback), flujos de CI/CD reutilizables y pruebas de punta a punta.',
     ],
@@ -136,9 +150,15 @@ export const apps = [
     shots: ['Tu agenda del día, por profesional', 'Tu salón de un vistazo', 'Caja por sucursal', 'Clientes con historial', 'Equipo y horarios'],
   },
   {
-    id: 'factuware',
-    name: 'Factuware',
-    featureAlt: 'Factuware en el celular: inicio con ventas facturadas',
+    id: 'web',
+    name: 'Aplicación web',
+    featureAlt: 'Aplicación web en una ventana de navegador: panel de administración',
+    shots: ['Aplicaciones de la plataforma', 'Panel de administración', 'Permisos por rol', 'Configuración de la firma electrónica', 'Firma de PDF sin iniciar sesión'],
+  },
+  {
+    id: 'invoicing',
+    name: 'Aplicación de facturación',
+    featureAlt: 'Aplicación de facturación en el celular: inicio con ventas facturadas',
     shots: ['Tus ventas de un vistazo', 'Factura autorizada por el SRI', 'El comprobante en PDF', 'Clientes, productos y existencias'],
   },
 ];
@@ -224,7 +244,7 @@ export const results = {
   before: { label: 'procesos bloqueantes', value: '+2 min' },
   after: { label: 'eventos', value: '180 ms' },
   cells: [
-    { value: '21 módulos', label: 'en un solo sistema' },
+    { value: '19 módulos', label: 'en un solo sistema' },
     { value: '1 código', label: 'Android y escritorio' },
   ],
 };

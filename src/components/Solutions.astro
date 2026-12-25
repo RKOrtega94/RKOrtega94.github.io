@@ -5,19 +5,21 @@ import { content, getLang, ui } from '../i18n/ui';
 import TechIcons from './TechIcons.astro';
 import DetailDialog from './DetailDialog.astro';
 import SectionHeader from './SectionHeader.astro';
+import PlatformDetail from './PlatformDetail.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const { solutions, ai, aiStatus, apps, projects } = content[lang];
 
-// Store-style screenshots per app (src/assets/apps/<id>/shot-N.png); `saas` is the Salonware app, `facturacion` is Factuware.
+// Store-style screenshots per app (src/assets/apps/<id>/shot-N.png); `saas` is the Salonware app, `facturacion` has the web and invoicing apps.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/apps/*/*.png', { eager: true });
 const img = (id: string, name: string) => files[`../assets/apps/${id}/${name}.png`].default;
-const appBySolution: Record<string, string> = { saas: 'salonware', facturacion: 'factuware' };
-const appFor = (solutionId: string) => apps.find((a) => a.id === appBySolution[solutionId]);
+const appIds: Record<string, string[]> = { saas: ['salonware'], facturacion: ['web', 'invoicing'] };
+const appsFor = (solutionId: string) => (appIds[solutionId] ?? []).map((id) => apps.find((a) => a.id === id)!);
+const landscape = (id: string) => img(id, 'shot-1').width > img(id, 'shot-1').height;
 // Diagrams are generated images (scripts/diagrams/generate.py -> src/assets/diagrams/<id>.<lang>.png).
 const diagrams = import.meta.glob<{ default: ImageMetadata }>('../assets/diagrams/*.png', { eager: true });
-const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.png`]?.default;
+const diagramFor = (name: string) => diagrams[`../assets/diagrams/${name}.${lang}.png`]?.default;
 ---
 
 <section id="casos" class="section" aria-labelledby="casos-title">
@@ -27,16 +29,35 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
     <p class="intro">{t.solutionsIntro}</p>
     <ul class="bento">
       {solutions.map((s) => {
-        const app = appFor(s.id);
-        const dia = s.diagramAlt ? diagramFor(s.id) : undefined;
+        const shown = appsFor(s.id);
+        const app = shown[0];
+        const dia = s.diagramAlt && !s.parts ? diagramFor(s.id) : undefined;
+        const own = s.parts?.filter((p) => !p.mobile) ?? [];
+        const mobile = s.parts?.filter((p) => p.mobile) ?? [];
         return (
           <li>
             <article class="card sol item lift" aria-labelledby={`sol-${s.id}`}>
               <h3 id={`sol-${s.id}`}><button type="button" class="open" data-open aria-haspopup="dialog" aria-controls={`dlg-${s.id}`}>{s.title} <span class="go">{t.viewDetail} <span aria-hidden="true">↗</span></span></button></h3>
               <p class="problem">{s.summary}</p>
               {s.metric && <p class="metric"><strong class="mono">{s.metric.value}</strong> <span>{s.metric.label}</span></p>}
-              <p class="status">{s.status}</p>
-              {app && (
+              {!s.parts && <p class="status">{s.status}</p>}
+              {s.parts && (
+                <>
+                  <ul class="rows">
+                    {own.map((p) => <li><h4>{p.name}</h4><p>{p.role}</p><p class="status">{p.status}</p></li>)}
+                    <li>
+                      <h4>{t.mobileApps}</h4>
+                      <ul>{mobile.map((p) => <li><h5>{p.name}</h5><p>{p.role}</p><p class="status">{p.status}</p></li>)}</ul>
+                    </li>
+                  </ul>
+                  <figure class="overview">
+                    <Image class="across" src={diagramFor(`${s.id}-resumen`)} alt={s.diagramAlt!} widths={[560, 1120]} sizes="35rem" />
+                    <Image class="down" src={diagramFor(`${s.id}-resumen-movil`)} alt={s.diagramAlt!} widths={[336, 672]} sizes="21rem" />
+                    <figcaption>{s.cardNote}</figcaption>
+                  </figure>
+                </>
+              )}
+              {app && !s.parts && (
                 <div class="visual">
                   <Image class="feature" src={img(app.id, 'feature')} alt={app.featureAlt} widths={[512, 1024]} sizes="(min-width: 64rem) 50vw, 100vw" />
                 </div>
@@ -51,18 +72,20 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
               )}
               {s.stack.length > 0 && <TechIcons names={s.stack} />}
             </article>
-            <DetailDialog id={`dlg-${s.id}`} title={s.title} status={s.status} items={s.built} level={3}>
+            <DetailDialog id={`dlg-${s.id}`} title={s.title} status={s.status} items={s.built} level={3} wide={!!s.parts}>
               {s.metric && <p slot="metric" class="metric"><strong class="mono">{s.metric.value}</strong> <span>{s.metric.label}</span></p>}
-              {app && (
+              {s.parts && <PlatformDetail solution={s} wide={diagramFor(`${s.id}-detalle`)} server={diagramFor(`${s.id}-detalle-servidor`)} device={diagramFor(`${s.id}-detalle-dispositivo`)} />}
+              {shown.map((app) => (
                 <div class="dlg-visual">
+                  {s.parts && <h4 class="shots-title">{app.name}</h4>}
                   <Image class="feature" src={img(app.id, 'feature')} alt={app.featureAlt} widths={[640, 1024, 1440]} sizes="(min-width: 48rem) 45rem, 100vw" />
-                  <ul class="strip big" tabindex="0" aria-label={t.appShots(app.name)}>
+                  <ul class:list={['strip', 'big', { landscape: landscape(app.id) }]} tabindex="0" aria-label={t.appShots(app.name)}>
                     {app.shots.map((caption, n) => (
-                      <li><Image src={img(app.id, `shot-${n + 1}`)} alt={`${app.name}: ${caption}`} width={240} densities={[1, 2]} /></li>
+                      <li><Image src={img(app.id, `shot-${n + 1}`)} alt={`${app.name}: ${caption}`} width={landscape(app.id) ? 420 : 240} densities={[1, 2]} /></li>
                     ))}
                   </ul>
                 </div>
-              )}
+              ))}
               {dia && (
                 <div class="dlg-visual">
                   <div class="dlg-scroll" data-scroll-label={t.diagramScroll(s.title)}>
@@ -151,8 +174,34 @@ const diagramFor = (id: string) => diagrams[`../assets/diagrams/${id}.${lang}.pn
     .bento > li:first-child .sol > .visual { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
   }
   .bento > li:not(:first-child) .sol > .visual { order: -1; }
+  /* Platform case: one row per part, overview diagram instead of the app banner. */
+  .rows, .rows ul { list-style: none; padding: 0; }
+  .rows { border-top: 1px solid var(--line); }
+  .rows > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: .75rem; padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+  .rows h4 { grid-row: span 2; margin: 0; font-size: .9375rem; line-height: 1.6; }
+  .rows ul { margin: 0; }
+  .rows ul li + li { margin-top: .5rem; }
+  .rows h5 { margin: 0; font-size: .9375rem; font-weight: 600; line-height: 1.6; }
+  .rows p { margin: 0; }
+  @media (max-width: 30rem) {
+    .rows > li { grid-template-columns: minmax(0, 1fr); }
+    .rows h4 { grid-row: auto; }
+    .rows ul { margin-top: .25rem; padding-left: .75rem; }
+  }
+  .overview :global(img) { display: block; width: 100%; height: auto; max-width: 21rem; margin: 0 auto; }
+  .overview :global(.across) { display: none; }
+  @media (min-width: 48rem) {
+    .overview :global(.across) { display: block; max-width: 35rem; }
+    .overview :global(.down) { display: none; }
+  }
+  .overview figcaption { margin-top: .5rem; color: var(--muted); font-size: .8125rem; }
+  /* Narrow phones: the diagram bleeds into the card padding to keep its labels at 12px or more. */
+  @media (max-width: 22.5rem) { .sol > figure.overview { margin-inline: -1.25rem; } .overview figcaption { padding-inline: 1.25rem; } }
+  @media (min-width: 64rem) { .bento > li:first-child .sol > .overview { grid-column: 2; grid-row: 1 / span 3; align-self: center; } }
+  .shots-title { margin: 0 0 .75rem; font-size: 1rem; }
   .strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 .5rem; }
   .strip.big :global(img) { width: 240px; }
+  .strip.big.landscape :global(img) { width: 420px; }
   .visual :global(.feature), .dlg-visual :global(.feature) { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: var(--radius); border: 1px solid var(--line); }
   .strip li { flex: 0 0 auto; scroll-snap-align: start; }
   .strip :global(img) { display: block; width: 180px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
